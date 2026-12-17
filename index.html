@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polar Arena: alle filmer og presentasjoner</title>
+<style>
+:root{--bg:#070b12;--kort:#0f1520;--kant:#1a2435;--gull:#e8b04b;--gull2:#c89530;--tekst:#e4e8ef;--dempet:#8899b0;--gran:#1d4a3c;--gran2:#347a5f;--ok:#3ddc84;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tekst);font-family:'Instrument Sans','Segoe UI',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--gull);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid var(--gull);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{background:linear-gradient(165deg,#0a1220 0%,#111b2e 100%);border-bottom:3px solid var(--gull);padding:36px 20px 32px}
+header .t1{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gull)}
+header h1{font-size:clamp(24px,5vw,36px);line-height:1.2;margin:6px 0 8px;font-family:'Fraunces','Georgia',serif;font-weight:600;color:#fff}
+header p{color:var(--dempet);font-size:15px;max-width:620px}
+
+/* search + filter */
+.sok{margin:24px 0 8px;display:flex;gap:10px;flex-wrap:wrap}
+.sok input{flex:1;min-width:200px;padding:12px 16px;border-radius:var(--r);border:1px solid var(--kant);background:var(--kort);color:var(--tekst);font-size:16px;outline:none}
+.sok input:focus{border-color:var(--gull)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filter button{background:var(--kort);color:var(--dempet);border:1px solid var(--kant);border-radius:20px;padding:7px 16px;font-size:14px;cursor:pointer;transition:all .15s}
+.filter button:hover,.filter button.aktiv{background:var(--gull);color:var(--bg);border-color:var(--gull);font-weight:600}
+.filter button:focus-visible{outline:3px solid var(--gull);outline-offset:2px}
+
+/* kategori */
+.kat{margin:30px 0 10px}
+.kat h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gull);border-bottom:1px solid var(--kant);padding-bottom:8px}
+.kat-info{font-size:14px;color:var(--dempet);margin:6px 0 14px}
+
+/* kort */
+.kort{background:var(--kort);border:1px solid var(--kant);border-radius:var(--r);padding:20px 22px;margin:0 0 14px;transition:border-color .15s}
+.kort:hover{border-color:var(--gull2)}
+.kort .tag{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gull);font-weight:700;margin-bottom:4px}
+.kort h3{font-size:20px;line-height:1.3;color:#fff;font-family:'Fraunces','Georgia',serif;margin-bottom:2px}
+.kort .meta{font-size:13.5px;color:var(--dempet);margin-bottom:8px}
+.kort .besk{font-size:15.5px;line-height:1.55;color:var(--tekst);margin-bottom:14px}
+.kort .status{display:inline-block;font-size:12px;padding:3px 10px;border-radius:12px;margin-bottom:10px}
+.kort .status.online{background:#132e1b;color:var(--ok);border:1px solid #1f4a2a}
+.kort .status.lokal{background:#2a1f0e;color:var(--gull);border:1px solid #3d2e14}
+
+/* knapper */
+.knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.k{display:inline-block;font-size:15px;font-weight:600;padding:10px 18px;border-radius:8px;min-height:44px;text-align:center}
+.k.p{background:var(--gran);color:#fff;border-bottom:3px solid var(--gull)}
+.k.p:hover{background:var(--gran2);text-decoration:none}
+.k.s{background:transparent;color:var(--tekst);border:1px solid var(--kant)}
+.k.s:hover{border-color:var(--gull);text-decoration:none}
+
+/* scener */
+.scener{margin-top:12px;padding-top:10px;border-top:1px solid var(--kant)}
+.scener summary{font-size:13.5px;color:var(--gull);cursor:pointer;padding:4px 0}
+.scener ol{list-style:none;counter-reset:sc;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5;color:var(--dempet);columns:2;column-gap:24px}
+.scener ol li{padding:0 0 6px 28px;position:relative;break-inside:avoid;counter-increment:sc}
+.scener ol li::before{content:counter(sc);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--kant);color:var(--gull);font:700 11px/20px sans-serif;text-align:center}
+.scener ol b{color:var(--tekst)}
+
+/* skjult */
+.skjult{display:none}
+
+/* tom */
+.tom{text-align:center;padding:40px 20px;color:var(--dempet);font-size:16px;display:none}
+
+/* teller */
+.teller{font-size:14px;color:var(--dempet);margin:16px 0 0;text-align:right}
+
+footer{font-size:13px;color:var(--dempet);padding:30px 20px 50px;border-top:1px solid var(--kant);margin-top:30px}
+
+@media(max-width:700px){.scener ol{columns:1}.wrap{padding:0 14px}header{padding:28px 14px 24px}.kort{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="t1">Polar Arena Land Trust</div>
+<h1>Alle filmer og presentasjoner</h1>
+<p>Alt vi har laget: gassfilmene, presentasjonene og opptakene fra mandagsmøtene. Bruk søkefeltet eller knappene for å finne det du leter etter.</p>
+</div></header>
+
+<main><div class="wrap">
+
+<div class="sok"><input type="search" id="sok" placeholder="Søk i tittel eller beskrivelse ..." aria-label="Søk"></div>
+<div class="filter" role="group" aria-label="Filtrer på kategori">
+<button class="aktiv" data-kat="alle">Alle</button>
+<button data-kat="gass">Gassfilmer</button>
+<button data-kat="energi">Energi2050</button>
+<button data-kat="pres">Presentasjoner</button>
+<button data-kat="zoom">Mandagsmøter</button>
+</div>
+
+<!-- ===== GASSFILMER ===== -->
+<section class="kat" data-kategori="gass">
+<h2>Gassfilmer</h2>
+<p class="kat-info">Filmene om gasskraft med CO&#x2082;-fangst som alternativ til vindkraft i Nordreisa.</p>
+
+<article class="kort" data-kat="gass" data-sok="gass ikke vind hovedfilm 120 megawatt datasenter veksthus industri kraft">
+<div class="tag">Hovedfilmen</div>
+<h3>Gass, ikke vind</h3>
+<div class="meta">Film 2 min 08 s (lett utgave)</div>
+<span class="status online">Ligger på nett</span>
+<p class="besk">Hva Nordreisa trenger for å skape jobber: kraft til datasenter, veksthus og industri. Sammenligner 120 megawatt med vindkraft (62 turbiner, 36 km&#xB2; og 60 km&#xB2; støysone) med gasskraft med CO&#x2082;-fangst. Godkjent versjon.</p>
+<div class="knapper"><a class="k p" href="https://msic-cdn.b-cdn.net/Nordreisa/video/PALT_gass-ikke-vind_video_2026-12-08_v7.mp4" target="_blank" rel="noopener">Se filmen</a></div>
+</article>
+
+<article class="kort" data-kat="gass" data-sok="teaser kort 30 sekunder deling invitasjon">
+<div class="tag">Kort versjon</div>
+<h3>Gass, ikke vind: teaser</h3>
+<div class="meta">Film 0 min 30 s, norsk og engelsk</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Kortversjonen til deling og invitasjon. Samme budskap som hovedfilmen på 30 sekunder.</p>
+</article>
+
+<article class="kort" data-kat="gass" data-sok="kilder kildehenvisninger sjekke tallene dokumentasjon">
+<div class="tag">Med kilder</div>
+<h3>Gass, ikke vind: med kildehenvisninger</h3>
+<div class="meta">Film 3 min 03 s norsk, 3 min 31 s engelsk</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Samme film med kildene synlige i bildet, for dem som vil sjekke tallene selv.</p>
+</article>
+
+<article class="kort" data-kat="gass" data-sok="kombinert innvendinger vindkraft CO2 kvoter hele historien">
+<div class="tag">Hele historien</div>
+<h3>Gass, ikke vind: kombinert utgave</h3>
+<div class="meta">Film 2 min 55 s norsk, 3 min 23 s engelsk</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Tar innvendingene folk kommer med, en etter en: «Det er vel bare vindkraft som gjelder nå?», «Men CO&#x2082;-utslippene da?», «Det koster vel en formue i CO&#x2082;-kvoter?». Slutter med «Kraft uten å ofre naturen».</p>
+</article>
+
+<article class="kort" data-kat="gass" data-sok="CO2 vitenskap politikk økonomi lytteprøve stemme">
+<div class="tag">CO&#x2082;</div>
+<h3>CO&#x2082;: lytteprøve</h3>
+<div class="meta">Lytteprøve 0 min 39 s</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Lytteprøve av stemmen til CO&#x2082;-filmen. Presentasjonen under viser hele planen.</p>
+</article>
+
+</section>
+
+<!-- ===== ENERGI2050 ===== -->
+<section class="kat" data-kategori="energi">
+<h2>Energi2050</h2>
+<p class="kat-info">Filmene fra Energi2050-serien.</p>
+
+<article class="kort" data-kat="energi" data-sok="energi2050 julebord innbydelse invitasjon bios">
+<div class="tag">Energi2050</div>
+<h3>Energi2050: innbydelse til julebordet</h3>
+<div class="meta">Film 6 min 53 s</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Energi2050-film laget som innbydelse til julebordet.</p>
+</article>
+
+<article class="kort" data-kat="energi" data-sok="energi2050 vindkraft debatt overganger">
+<div class="tag">Energi2050</div>
+<h3>Energi2050: vindkraft-debatten</h3>
+<div class="meta">Film 2 min 59 s</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Debatten om vindkraft, med nye overganger.</p>
+</article>
+
+<article class="kort" data-kat="energi" data-sok="energi2050 hele dagen uten pauser lang">
+<div class="tag">Energi2050</div>
+<h3>Energi2050: hele dagen uten pauser</h3>
+<div class="meta">Film 3 t 53 min (stor fil, 1,2 GB)</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Energi2050, hele dagen i ett, uten pauser og med nye overganger.</p>
+</article>
+
+</section>
+
+<!-- ===== PRESENTASJONER ===== -->
+<section class="kat" data-kategori="pres">
+<h2>Presentasjoner</h2>
+<p class="kat-info">PowerPoint-presentasjonene bak filmene og til kvelden på Bios.</p>
+
+<article class="kort" data-kat="pres" data-sok="arbeidsplasser jobber hundrevis sektor næringsliv bios 15 desember">
+<div class="tag">Ny, 15. desember</div>
+<h3>Hundrevis av nye jobber i Nordreisa</h3>
+<div class="meta">12 lysbilder med talenotater og kilder</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Presentasjonen for næringsliv og innovatører: hvilke arbeidsplasser prosjektet kan gi, sektor for sektor. Jobbtallene er PALTs egne anslag og ikke uavhengig verifisert.</p>
+<details class="scener"><summary>Hva den viser (11 punkter)</summary>
+<ol>
+<li><b>«Det finnes jo ingen arbeidsplasser her oppe.»</b></li>
+<li><b>Gasskraftverket</b> 30 til 50 faste stillinger</li>
+<li><b>Veksthus</b> 50 til 100 arbeidsplasser i matproduksjon</li>
+<li><b>Datasenter</b> 20 til 40 høyteknologijobber</li>
+<li><b>Arctic Wellness Village</b> Badeland, velvære og helsesenter</li>
+<li><b>Dypvannskai</b> LNG-mottak, gods og logistikk</li>
+<li><b>Byggeperioden</b> Flere hundre anleggsarbeidere</li>
+<li><b>Sammenligning med vindkraft</b></li>
+<li><b>Oppsummering</b> Alle sektorer og jobbtall</li>
+<li><b>«Nordreisa kan bli et energi-knutepunkt.»</b></li>
+<li><b>Kilder og forbehold</b></li>
+</ol></details>
+</article>
+
+<article class="kort" data-kat="pres" data-sok="gass hovedpresentasjon 40 lysbilder CO2 kraft turbiner">
+<div class="tag">Hovedpresentasjonen</div>
+<h3>Gass, ikke vind</h3>
+<div class="meta">40 lysbilder, v6 godkjent (v10 på PC-en)</div>
+<span class="status online">Godkjent versjon på nett</span>
+<p class="besk">Presentasjonen bak hovedfilmen, lysbilde for lysbilde, fra «Nordreisa trenger kraft!» til «Gassen er allerede her».</p>
+<div class="knapper"><a class="k p" href="https://msic-cdn.b-cdn.net/PALT/dokumenter/PALT_gass-ikke-vind_video-presentasjon_2026-12-08_v6.pptx" target="_blank" rel="noopener">Last ned godkjent versjon (v6)</a></div>
+<details class="scener"><summary>Hva den viser (5 punkter)</summary>
+<ol>
+<li><b>Nordreisa trenger kraft!</b> 120 MW til datasenter, veksthus og industri</li>
+<li><b>Uten å ofre en eneste fjelltopp.</b></li>
+<li><b>120 megawatt med vindkraft?</b> 62 turbiner, 36 km&#xB2;, 60 km&#xB2; støysone</li>
+<li><b>Gass med CO&#x2082;-fangst</b> 16 til 45 ganger mindre areal</li>
+<li><b>Gassen er allerede her.</b></li>
+</ol></details>
+</article>
+
+<article class="kort" data-kat="pres" data-sok="CO2 vitenskap politikk økonomi 7 scener tidskoder">
+<div class="tag">CO&#x2082;</div>
+<h3>CO&#x2082;: vitenskap, politikk, økonomi</h3>
+<div class="meta">9 lysbilder, 7 scener med tidskoder</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Planen for CO&#x2082;-filmen: syv scener på 1 min 30 s, med kilder.</p>
+<details class="scener"><summary>Hva den viser (7 scener)</summary>
+<ol>
+<li><b>CO&#x2082; er mer enn ett spørsmål.</b></li>
+<li><b>Jorda er blitt grønnere.</b></li>
+<li><b>Forurensning eller klimagass?</b></li>
+<li><b>USA har snudd.</b></li>
+<li><b>EU: 90 % lavere utslipp i 2040.</b></li>
+<li><b>Hva kan CO&#x2082; koste i året?</b></li>
+<li><b>Utred først. Velg etterpå.</b></li>
+</ol></details>
+</article>
+
+<article class="kort" data-kat="pres" data-sok="målbilde 2035 energi natur areal forsyning barentshavet pilot">
+<div class="tag">Energi og natur</div>
+<h3>Målbilde 2035: ett foreløpig konsept</h3>
+<div class="meta">13 lysbilder</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">PALTs foreløpige konsept for energi i Nordreisa: hvor mye natur som berøres, forsyningskjeden fra Barentshavet, kraftproduksjon inne i Nordkjosfjellet og veien fra pilot til 120 MW.</p>
+<details class="scener"><summary>Hva den viser (12 punkter)</summary>
+<ol>
+<li><b>En ambisjon. To energisystemer.</b></li>
+<li><b>Hvor mye natur berøres direkte?</b></li>
+<li><b>Et område på nesten 6 x 6 km</b></li>
+<li><b>62 turbiner i regneeksemplet</b></li>
+<li><b>Fra Barentshavet til Nordreisa</b></li>
+<li><b>LNG med skip</b></li>
+<li><b>Kraftproduksjon inne i fjellet</b></li>
+<li><b>Energi i kretsløp</b></li>
+<li><b>CO&#x2082;-fangst reduserer direkte utslipp</b></li>
+<li><b>Arealfordel er ikke det samme som klimafordel</b></li>
+<li><b>Fra pilot til 120 MW</b></li>
+<li><b>Det neste steget er dokumentasjon.</b></li>
+</ol></details>
+</article>
+
+<article class="kort" data-kat="pres" data-sok="gasskraft vindkraft sammenligning nordreisa">
+<div class="tag">Gasskraft</div>
+<h3>Gasskraft med CO&#x2082;-fangst i Nordreisa</h3>
+<div class="meta">9 lysbilder</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Kort presentasjon av gasskraft med CO&#x2082;-fangst som alternativ for Nordreisa.</p>
+</article>
+
+<article class="kort" data-kat="pres" data-sok="kombinert scene innvendinger svar kraft natur kilder">
+<div class="tag">Scene for scene</div>
+<h3>Gass, ikke vind: kombinert, scene for scene</h3>
+<div class="meta">17 lysbilder, 14 scener, 2 min 16 s</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Hver scene er en innvending og et svar. Nest siste lysbilde viser kildene. Siste lysbilde har åpne spørsmål.</p>
+<details class="scener"><summary>Hva den viser (14 scener)</summary>
+<ol>
+<li><b>Nordreisa trenger kraft, men ingen vil ha vindturbiner overalt.</b></li>
+<li><b>Det er vel bare vindkraft som gjelder nå?</b></li>
+<li><b>Men fins det noe annet?</b></li>
+<li><b>Men det synes vel overalt?</b></li>
+<li><b>Hvor skal gassen komme fra?</b></li>
+<li><b>Men er ikke gasskraft sløsing av energi?</b></li>
+<li><b>Men CO&#x2082;-utslippene da?</b></li>
+<li><b>CO&#x2082; er uansett bare forurensning?</b></li>
+<li><b>EU tar jo dette på alvor?</b></li>
+<li><b>Klimakrisen er vel bevist?</b></li>
+<li><b>Det koster vel en formue i CO&#x2082;-kvoter?</b></li>
+<li><b>Men hva er egentlig riktig valg?</b></li>
+<li><b>Men dette er vel alt eller ingenting?</b></li>
+<li><b>Kraft uten å ofre naturen.</b></li>
+</ol></details>
+</article>
+
+<article class="kort" data-kat="pres" data-sok="korte scener kort fortelling 120 MW 95 prosent">
+<div class="tag">Kort utgave</div>
+<h3>Gass, ikke vind: korte scener</h3>
+<div class="meta">11 lysbilder, 9 scener, 1 min 30 s</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Den korteste fortellingen: 120 MW kraft, 62 turbiner mot ett anlegg, gassen er allerede her, 95 % av CO&#x2082; fanges.</p>
+<details class="scener"><summary>Hva den viser (9 scener)</summary>
+<ol>
+<li><b>120 MW kraft. Null naturinngrep.</b></li>
+<li><b>62 turbiner. 36 km&#xB2;.</b></li>
+<li><b>Ett anlegg. 45 ganger mindre.</b></li>
+<li><b>Gassen er allerede her.</b></li>
+<li><b>Bygget inn i fjellet.</b></li>
+<li><b>Kraft, varme og kulde.</b></li>
+<li><b>95 % CO&#x2082; fanges.</b></li>
+<li><b>Steg for steg.</b></li>
+<li><b>Kraft uten å ofre naturen.</b></li>
+</ol></details>
+</article>
+
+<article class="kort" data-kat="pres" data-sok="temakveld framtid rundt bordet videoplan motvind kompilasjon">
+<div class="tag">Videoplan</div>
+<h3>Temakveld: Framtid rundt bordet</h3>
+<div class="meta">Videoplan på 6 min 25 s, 17 og 15 lysbilder</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Planen for den lange kveldsfilmen: Energi2050-klipp, Motvind-kompilasjon, gassen, produktene, fjellene og invitasjonen.</p>
+<details class="scener"><summary>Hva den viser (10 punkter)</summary>
+<ol>
+<li><b>Hook</b> 0:00</li>
+<li><b>Problemet</b> 0:08</li>
+<li><b>Energi2050-klipp</b> 0:18</li>
+<li><b>Motvind-kompilasjon, 11 klipp</b> 0:40</li>
+<li><b>Gassen</b> 5:00</li>
+<li><b>Renseteknologi og 250 MW datasenter</b> 5:15</li>
+<li><b>Produkter og HealCenter</b> 5:28</li>
+<li><b>Fjellene, fem bilder</b> 5:45</li>
+<li><b>PALT og dere</b> 5:55</li>
+<li><b>Invitasjon</b> 6:10</li>
+</ol></details>
+</article>
+
+<article class="kort" data-kat="pres" data-sok="kilder tall påstander norsk engelsk dokumentasjon">
+<div class="tag">Kilder</div>
+<h3>Kildene bak tallene og påstandene</h3>
+<div class="meta">2 lysbilder, norsk og engelsk</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">De originale kildene bak tallene og påstandene i filmen.</p>
+</article>
+
+<article class="kort" data-kat="pres" data-sok="experimentarium kvænnes glasstunneler robot forskning skapelse">
+<div class="tag">Experimentarium</div>
+<h3>Gå inn. Bli spurt. Skap noe.</h3>
+<div class="meta">13 lysbilder, grove anslag</div>
+<span class="status lokal">Bare på PC-en</span>
+<p class="besk">Experimentarium på Kvænnes sone 3: ett langt bygg med fem glasstunneler. Besøkende kommer inn, blir spurt, ser det de fortalte som lys og lager noe selv.</p>
+<details class="scener"><summary>Hva den viser (9 punkter)</summary>
+<ol>
+<li><b>Roboten i døren</b></li>
+<li><b>Stasjon 1: Forskning</b></li>
+<li><b>Stasjon 2: Det du fortalte, som lys</b></li>
+<li><b>Stasjon 3: Skapelsen din</b></li>
+<li><b>Stasjon 4: Hva som står i veien</b></li>
+<li><b>Fem glasstunneler</b> Jord, vann, ild, luft og eter</li>
+<li><b>Hva koster hallen?</b></li>
+<li><b>Slik holder vi det ærlig og trygt.</b></li>
+<li><b>Fire åpne punkter</b></li>
+</ol></details>
+</article>
+
+</section>
+
+<!-- ===== MANDAGSMØTER ===== -->
+<section class="kat" data-kategori="zoom">
+<h2>Mandagsmøter og opptak</h2>
+<p class="kat-info">Opptak fra Vivi-Anns mandagsmøter. 20 videoer spiller allerede fra Bunny Stream. Flere er under opplasting.</p>
+
+<article class="kort" data-kat="zoom" data-sok="roguski november 2026 møte">
+<div class="tag">Møte</div>
+<h3>Roguski, 17. november 2026</h3>
+<div class="meta">Opptak</div>
+<span class="status online">Ligger på Bunny Stream</span>
+<p class="besk">Opptak av møtet med Roguski. Lastet opp til Polar Arena Stream.</p>
+</article>
+
+<article class="kort" data-kat="zoom" data-sok="CLC 7 oktober 2024 helt møte teaser">
+<div class="tag">Møte</div>
+<h3>CLC-møte, 7. oktober 2024</h3>
+<div class="meta">Helt møte og teaser</div>
+<span class="status online">Ligger på Bunny Stream</span>
+<p class="besk">Fullt CLC-møte og kortklipp.</p>
+</article>
+
+<article class="kort" data-kat="zoom" data-sok="teasere kortklipp september 2025 februar 2026 mandagsmøte">
+<div class="tag">Kortklipp</div>
+<h3>17 teasere fra mandagsmøtene</h3>
+<div class="meta">September 2025 til februar 2026</div>
+<span class="status online">Ligger på Bunny Stream</span>
+<p class="besk">Korte utdrag fra mandagsmøtene, 15. september 2025 til 16. februar 2026. Alle spiller fra Polar Arena Stream.</p>
+</article>
+
+<article class="kort" data-kat="zoom" data-sok="samlebånd opplasting nye møter 2026 april mai juni">
+<div class="tag">Under opplasting</div>
+<h3>12 nye møter lastet opp i natt</h3>
+<div class="meta">April til november 2026</div>
+<span class="status online">Nettopp lastet opp</span>
+<p class="besk">Møtene fra 13. april, 20. april, 27. april, 4. mai, 11. mai, 18. mai, 1. juni, 8. juni og 15. juni 2026, pluss 17. november 2026. Alle er klippet og lastet opp til Bunny Stream av samlebåndet.</p>
+</article>
+
+<article class="kort" data-kat="zoom" data-sok="rumble arkiv 90 møter eldre opptak nedlastet">
+<div class="tag">Arkivet</div>
+<h3>Rundt 90 eldre møteopptak</h3>
+<div class="meta">April 2023 til juni 2026</div>
+<span class="status lokal">Bare på PC-en (D:\Zoom-arkiv)</span>
+<p class="besk">Rumble-nedlastede opptak fra april 2023 til juni 2026. Samlebåndet jobber med å klippe og laste opp de som mangler. 22 møter og 15 kortklipp venter på tur.</p>
+</article>
+
+<article class="kort" data-kat="zoom" data-sok="zoom sky skyen nedlasting 12 filer">
+<div class="tag">Zoom-skyen</div>
+<h3>12 møter fra Zoom-skyen</h3>
+<div class="meta">April 2023 til november 2024</div>
+<span class="status lokal">Bare på PC-en (D:\Zoom-arkiv)</span>
+<p class="besk">Opptak hentet fra Zoom-skyen. Behandles videre av samlebåndet.</p>
+</article>
+
+</section>
+
+<div class="tom" id="tom">Ingen treff. Prøv et annet søkeord.</div>
+<div class="teller" id="teller"></div>
+
+</div></main>
+
+<footer><div class="wrap">
+Sist oppdatert 17. desember 2026. Tallene i presentasjonene er PALTs egne anslag, ikke uavhengig verifisert.
+</div></footer>
+
+<script>
+(function(){
+var sok=document.getElementById('sok');
+var alle=document.querySelectorAll('.kort');
+var kater=document.querySelectorAll('.kat');
+var filterKnapper=document.querySelectorAll('.filter button');
+var tom=document.getElementById('tom');
+var teller=document.getElementById('teller');
+var aktivKat='alle';
+
+function oppdater(){
+  var q=sok.value.toLowerCase().trim();
+  var synlige=0;
+  alle.forEach(function(k){
+    var matchKat=aktivKat==='alle'||k.getAttribute('data-kat')===aktivKat;
+    var matchSok=!q||k.textContent.toLowerCase().indexOf(q)!==-1||(k.getAttribute('data-sok')||'').toLowerCase().indexOf(q)!==-1;
+    if(matchKat&&matchSok){k.classList.remove('skjult');synlige++}
+    else{k.classList.add('skjult')}
+  });
+  kater.forEach(function(s){
+    var barn=s.querySelectorAll('.kort:not(.skjult)');
+    s.style.display=barn.length?'':'none';
+  });
+  tom.style.display=synlige?'none':'block';
+  teller.textContent=synlige+' av '+alle.length+(synlige===1?' video':' videoer');
+}
+
+filterKnapper.forEach(function(btn){
+  btn.addEventListener('click',function(){
+    filterKnapper.forEach(function(b){b.classList.remove('aktiv')});
+    btn.classList.add('aktiv');
+    aktivKat=btn.getAttribute('data-kat');
+    oppdater();
+  });
+});
+
+sok.addEventListener('input',oppdater);
+oppdater();
+})();
+</script>
+</body>
+</html>
