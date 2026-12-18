@@ -3,463 +3,541 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Polar Arena: alle filmer og presentasjoner</title>
+<title>Vivi-Anns videoarkiv: Polar Arena Land Trust</title>
 <style>
-:root{--bg:#070b12;--kort:#0f1520;--kant:#1a2435;--gull:#e8b04b;--gull2:#c89530;--tekst:#e4e8ef;--dempet:#8899b0;--gran:#1d4a3c;--gran2:#347a5f;--ok:#3ddc84;--r:12px}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tekst);font-family:'Instrument Sans','Segoe UI',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:var(--gull);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid var(--gull);outline-offset:2px}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-
-/* header */
-header{background:linear-gradient(165deg,#0a1220 0%,#111b2e 100%);border-bottom:3px solid var(--gull);padding:36px 20px 32px}
-header .t1{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gull)}
-header h1{font-size:clamp(24px,5vw,36px);line-height:1.2;margin:6px 0 8px;font-family:'Fraunces','Georgia',serif;font-weight:600;color:#fff}
-header p{color:var(--dempet);font-size:15px;max-width:620px}
-
-/* search + filter */
-.sok{margin:24px 0 8px;display:flex;gap:10px;flex-wrap:wrap}
-.sok input{flex:1;min-width:200px;padding:12px 16px;border-radius:var(--r);border:1px solid var(--kant);background:var(--kort);color:var(--tekst);font-size:16px;outline:none}
-.sok input:focus{border-color:var(--gull)}
-.filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.filter button{background:var(--kort);color:var(--dempet);border:1px solid var(--kant);border-radius:20px;padding:7px 16px;font-size:14px;cursor:pointer;transition:all .15s}
-.filter button:hover,.filter button.aktiv{background:var(--gull);color:var(--bg);border-color:var(--gull);font-weight:600}
-.filter button:focus-visible{outline:3px solid var(--gull);outline-offset:2px}
-
-/* kategori */
-.kat{margin:30px 0 10px}
-.kat h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gull);border-bottom:1px solid var(--kant);padding-bottom:8px}
-.kat-info{font-size:14px;color:var(--dempet);margin:6px 0 14px}
-
-/* kort */
-.kort{background:var(--kort);border:1px solid var(--kant);border-radius:var(--r);padding:20px 22px;margin:0 0 14px;transition:border-color .15s}
-.kort:hover{border-color:var(--gull2)}
-.kort .tag{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gull);font-weight:700;margin-bottom:4px}
-.kort h3{font-size:20px;line-height:1.3;color:#fff;font-family:'Fraunces','Georgia',serif;margin-bottom:2px}
-.kort .meta{font-size:13.5px;color:var(--dempet);margin-bottom:8px}
-.kort .besk{font-size:15.5px;line-height:1.55;color:var(--tekst);margin-bottom:14px}
-.kort .status{display:inline-block;font-size:12px;padding:3px 10px;border-radius:12px;margin-bottom:10px}
-.kort .status.online{background:#132e1b;color:var(--ok);border:1px solid #1f4a2a}
-.kort .status.lokal{background:#2a1f0e;color:var(--gull);border:1px solid #3d2e14}
-
-/* knapper */
-.knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.k{display:inline-block;font-size:15px;font-weight:600;padding:10px 18px;border-radius:8px;min-height:44px;text-align:center}
-.k.p{background:var(--gran);color:#fff;border-bottom:3px solid var(--gull)}
-.k.p:hover{background:var(--gran2);text-decoration:none}
-.k.s{background:transparent;color:var(--tekst);border:1px solid var(--kant)}
-.k.s:hover{border-color:var(--gull);text-decoration:none}
-
-/* scener */
-.scener{margin-top:12px;padding-top:10px;border-top:1px solid var(--kant)}
-.scener summary{font-size:13.5px;color:var(--gull);cursor:pointer;padding:4px 0}
-.scener ol{list-style:none;counter-reset:sc;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.5;color:var(--dempet);columns:2;column-gap:24px}
-.scener ol li{padding:0 0 6px 28px;position:relative;break-inside:avoid;counter-increment:sc}
-.scener ol li::before{content:counter(sc);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--kant);color:var(--gull);font:700 11px/20px sans-serif;text-align:center}
-.scener ol b{color:var(--tekst)}
-
-/* skjult */
-.skjult{display:none}
-
-/* tom */
-.tom{text-align:center;padding:40px 20px;color:var(--dempet);font-size:16px;display:none}
-
-/* teller */
-.teller{font-size:14px;color:var(--dempet);margin:16px 0 0;text-align:right}
-
-footer{font-size:13px;color:var(--dempet);padding:30px 20px 50px;border-top:1px solid var(--kant);margin-top:30px}
-
-@media(max-width:700px){.scener ol{columns:1}.wrap{padding:0 14px}header{padding:28px 14px 24px}.kort{padding:16px}}
+:root {
+  --bg: #fafbfe; --fg: #1a1a2e; --card: #ffffff; --accent: #1e3a8a;
+  --gull: #d4a74a; --gull-bg: #fdf8ed; --muted: #64748b; --border: #e2e8f0;
+  --green: #16a34a; --tag-bg: #eef2ff; --tag-fg: #3b55a0;
+  --search-bg: #f1f5f9; --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --radius: 12px; --max: 900px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a; --fg: #e2e8f0; --card: #1e293b; --accent: #93c5fd;
+    --gull: #d4a74a; --gull-bg: #2a2415; --muted: #94a3b8; --border: #334155;
+    --green: #4ade80; --tag-bg: #1e293b; --tag-fg: #93c5fd;
+    --search-bg: #1e293b; --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+header { background: var(--accent); color: #fff; padding: 32px 20px 28px; border-bottom: 4px solid var(--gull); }
+.wrap { max-width: var(--max); margin: 0 auto; }
+header h1 { font-size: clamp(24px, 5vw, 36px); line-height: 1.2; margin: 0 0 6px; }
+header p { color: #cbd5e1; font-size: 15px; margin: 0; }
+.hero-sub { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; margin-bottom: 6px; }
+.search-bar { padding: 16px 20px; background: var(--bg); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); }
+.search-bar input { width: 100%; max-width: var(--max); display: block; margin: 0 auto; padding: 12px 16px 12px 42px; font-size: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--search-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='%2394a3b8' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E") 14px center no-repeat; color: var(--fg); outline: none; }
+.search-bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(30,58,138,0.15); }
+main { padding: 8px 20px 60px; }
+.stats { display: flex; gap: 10px; margin: 20px auto; max-width: var(--max); flex-wrap: wrap; }
+.stat { flex: 1; min-width: 120px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; box-shadow: var(--shadow); }
+.stat-n { font-size: 2rem; font-weight: 700; color: var(--accent); }
+.stat-l { font-size: 0.8rem; color: var(--muted); }
+.cat-nav { display: flex; gap: 8px; margin: 20px auto 16px; max-width: var(--max); flex-wrap: wrap; }
+.cat-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 14px; cursor: pointer; font-weight: 500; transition: all 0.15s; }
+.cat-btn:hover, .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.section { margin: 28px auto; max-width: var(--max); }
+.section h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gull); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 12px; box-shadow: var(--shadow); transition: border-color 0.15s; }
+.card:hover { border-color: var(--gull); }
+.card h3 { font-size: 18px; color: var(--accent); margin: 0 0 4px; line-height: 1.3; }
+.card .meta { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.card .desc { font-size: 15px; margin: 0 0 12px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag { font-size: 11px; padding: 3px 10px; border-radius: 12px; background: var(--tag-bg); color: var(--tag-fg); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.tag.gull { background: var(--gull-bg); color: #6d5508; }
+.tag.local { background: #fef2f2; color: #991b1b; }
+@media (prefers-color-scheme: dark) {
+  .tag.local { background: #3b1515; color: #fca5a5; }
+  .tag.gull { background: #2a2415; color: #d4a74a; }
+}
+.links { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; min-height: 44px; line-height: 1.6; }
+.btn-p { background: var(--accent); color: #fff; }
+.btn-s { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--gull); outline-offset: 2px; }
+.empty { text-align: center; color: var(--muted); padding: 40px 20px; font-size: 16px; }
+.hidden { display: none !important; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; border-top: 1px solid var(--border); }
+@media (max-width: 600px) {
+  .stat { min-width: 90px; padding: 12px 8px; }
+  .stat-n { font-size: 1.6rem; }
+  .card { padding: 14px 16px; }
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="t1">Polar Arena Land Trust</div>
-<h1>Alle filmer og presentasjoner</h1>
-<p>Alt vi har laget: gassfilmene, presentasjonene og opptakene fra mandagsmøtene. Bruk søkefeltet eller knappene for å finne det du leter etter.</p>
-</div></header>
 
-<main><div class="wrap">
+<header>
+  <div class="wrap">
+    <div class="hero-sub">Polar Arena Land Trust</div>
+    <h1>Vivi-Anns videoarkiv</h1>
+    <p>Alle filmene, presentasjonene og Zoom-møtene samlet. Sist oppdatert 18. desember 2026.</p>
+  </div>
+</header>
 
-<div class="sok"><input type="search" id="sok" placeholder="Søk i tittel eller beskrivelse ..." aria-label="Søk"></div>
-<div class="filter" role="group" aria-label="Filtrer på kategori">
-<button class="aktiv" data-kat="alle">Alle</button>
-<button data-kat="gass">Gassfilmer</button>
-<button data-kat="energi">Energi2050</button>
-<button data-kat="pres">Presentasjoner</button>
-<button data-kat="zoom">Mandagsmøter</button>
+<div class="search-bar">
+  <input type="search" id="sok" placeholder="Søk etter tittel, tema eller navn ..." aria-label="Søk i videoarkivet">
 </div>
 
-<!-- ===== GASSFILMER ===== -->
-<section class="kat" data-kategori="gass">
-<h2>Gassfilmer</h2>
-<p class="kat-info">Filmene om gasskraft med CO&#x2082;-fangst som alternativ til vindkraft i Nordreisa.</p>
+<div class="stats">
+  <div class="stat"><div class="stat-n">8</div><div class="stat-l">PALT-filmer</div></div>
+  <div class="stat"><div class="stat-n">10</div><div class="stat-l">Presentasjoner</div></div>
+  <div class="stat"><div class="stat-n">95</div><div class="stat-l">CLC-møter</div></div>
+  <div class="stat"><div class="stat-n">17</div><div class="stat-l">Zoom-opptak</div></div>
+</div>
 
-<article class="kort" data-kat="gass" data-sok="gass ikke vind hovedfilm 120 megawatt datasenter veksthus industri kraft">
-<div class="tag">Hovedfilmen</div>
-<h3>Gass, ikke vind</h3>
-<div class="meta">Film 2 min 08 s (lett utgave)</div>
-<span class="status online">Ligger på nett</span>
-<p class="besk">Hva Nordreisa trenger for å skape jobber: kraft til datasenter, veksthus og industri. Sammenligner 120 megawatt med vindkraft (62 turbiner, 36 km&#xB2; og 60 km&#xB2; støysone) med gasskraft med CO&#x2082;-fangst. Godkjent versjon.</p>
-<div class="knapper"><a class="k p" href="https://msic-cdn.b-cdn.net/Nordreisa/video/PALT_gass-ikke-vind_video_2026-12-08_v7.mp4" target="_blank" rel="noopener">Se filmen</a></div>
-</article>
+<div class="cat-nav">
+  <button class="cat-btn active" data-cat="all">Alle</button>
+  <button class="cat-btn" data-cat="palt">PALT-filmer</button>
+  <button class="cat-btn" data-cat="pres">Presentasjoner</button>
+  <button class="cat-btn" data-cat="clc">CLC-møter</button>
+  <button class="cat-btn" data-cat="zoom">Zoom-opptak</button>
+</div>
 
-<article class="kort" data-kat="gass" data-sok="teaser kort 30 sekunder deling invitasjon">
-<div class="tag">Kort versjon</div>
-<h3>Gass, ikke vind: teaser</h3>
-<div class="meta">Film 0 min 30 s, norsk og engelsk</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Kortversjonen til deling og invitasjon. Samme budskap som hovedfilmen på 30 sekunder.</p>
-</article>
+<main>
 
-<article class="kort" data-kat="gass" data-sok="kilder kildehenvisninger sjekke tallene dokumentasjon">
-<div class="tag">Med kilder</div>
-<h3>Gass, ikke vind: med kildehenvisninger</h3>
-<div class="meta">Film 3 min 03 s norsk, 3 min 31 s engelsk</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Samme film med kildene synlige i bildet, for dem som vil sjekke tallene selv.</p>
-</article>
+<!-- ===== PALT-FILMER ===== -->
+<div class="section" data-category="palt">
+<h2>PALT-filmer</h2>
 
-<article class="kort" data-kat="gass" data-sok="kombinert innvendinger vindkraft CO2 kvoter hele historien">
-<div class="tag">Hele historien</div>
-<h3>Gass, ikke vind: kombinert utgave</h3>
-<div class="meta">Film 2 min 55 s norsk, 3 min 23 s engelsk</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Tar innvendingene folk kommer med, en etter en: «Det er vel bare vindkraft som gjelder nå?», «Men CO&#x2082;-utslippene da?», «Det koster vel en formue i CO&#x2082;-kvoter?». Slutter med «Kraft uten å ofre naturen».</p>
-</article>
+<div class="card" data-search="gass ikke vind hovedfilmen godkjent kraft datasenter veksthus industri nordreisa">
+  <div class="tags"><span class="tag gull">Godkjent</span><span class="tag">Hovedfilmen</span></div>
+  <h3>Gass, ikke vind</h3>
+  <div class="meta">2 min 08 s, lett utgave (v7) | Desember 2026</div>
+  <p class="desc">Hva Nordreisa trenger for å skape jobber: kraft til datasenter, veksthus og industri. Sammenligner 120 MW vindkraft (62 turbiner, 36 km²) med gasskraft med CO₂-fangst.</p>
+  <div class="links"><a class="btn btn-p" href="https://msic-cdn.b-cdn.net/Nordreisa/video/PALT_gass-ikke-vind_video_2026-12-08_v7.mp4" target="_blank" rel="noopener">Se filmen</a></div>
+</div>
 
-<article class="kort" data-kat="gass" data-sok="CO2 vitenskap politikk økonomi lytteprøve stemme">
-<div class="tag">CO&#x2082;</div>
-<h3>CO&#x2082;: lytteprøve</h3>
-<div class="meta">Lytteprøve 0 min 39 s</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Lytteprøve av stemmen til CO&#x2082;-filmen. Presentasjonen under viser hele planen.</p>
-</article>
+<div class="card" data-search="gass ikke vind teaser kort 30 sekunder deling invitasjon norsk engelsk">
+  <div class="tags"><span class="tag">Kort versjon</span></div>
+  <h3>Gass, ikke vind: teaser 30 s</h3>
+  <div class="meta">30 s, norsk og engelsk | Desember 2026</div>
+  <p class="desc">Kortversjonen til deling og invitasjon. Samme budskap på 30 sekunder.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-</section>
+<div class="card" data-search="gass ikke vind kilder kildehenvisninger sjekke tallene">
+  <div class="tags"><span class="tag">Med kilder</span></div>
+  <h3>Gass, ikke vind: med kildehenvisninger</h3>
+  <div class="meta">3 min 03 s norsk, 3 min 31 s engelsk | Desember 2026</div>
+  <p class="desc">Samme film med kildene synlige i bildet, for dem som vil sjekke tallene selv.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<!-- ===== ENERGI2050 ===== -->
-<section class="kat" data-kategori="energi">
-<h2>Energi2050</h2>
-<p class="kat-info">Filmene fra Energi2050-serien.</p>
+<div class="card" data-search="gass ikke vind kombinert innvendinger vindkraft co2 kvoter kraft uten natur">
+  <div class="tags"><span class="tag">Kombinert utgave</span></div>
+  <h3>Gass, ikke vind: kombinert utgave</h3>
+  <div class="meta">2 min 55 s norsk, 3 min 23 s engelsk | Desember 2026</div>
+  <p class="desc">Tar innvendingene folk kommer med, én etter én: "Det er vel bare vindkraft som gjelder nå?", "Men CO₂-utslippene da?". Slutter med "Kraft uten å ofre naturen".</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="energi" data-sok="energi2050 julebord innbydelse invitasjon bios">
-<div class="tag">Energi2050</div>
-<h3>Energi2050: innbydelse til julebordet</h3>
-<div class="meta">Film 6 min 53 s</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Energi2050-film laget som innbydelse til julebordet.</p>
-</article>
+<div class="card" data-search="co2 vitenskap politikk økonomi lytteprøve stemme">
+  <div class="tags"><span class="tag">CO₂</span></div>
+  <h3>CO₂: vitenskap, politikk, økonomi</h3>
+  <div class="meta">Lytteprøve 39 s | Desember 2026</div>
+  <p class="desc">Foreløpig bare en lytteprøve av stemmen. Presentasjonen under viser hele planen, scene for scene.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="energi" data-sok="energi2050 vindkraft debatt overganger">
-<div class="tag">Energi2050</div>
-<h3>Energi2050: vindkraft-debatten</h3>
-<div class="meta">Film 2 min 59 s</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Debatten om vindkraft, med nye overganger.</p>
-</article>
+<div class="card" data-search="energi2050 innbydelse julebord temakveld">
+  <div class="tags"><span class="tag">Energi2050</span></div>
+  <h3>Energi2050: innbydelse til julebordet</h3>
+  <div class="meta">6 min 53 s | Desember 2026</div>
+  <p class="desc">Energi2050-film laget som innbydelse til julebordet.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="energi" data-sok="energi2050 hele dagen uten pauser lang">
-<div class="tag">Energi2050</div>
-<h3>Energi2050: hele dagen uten pauser</h3>
-<div class="meta">Film 3 t 53 min (stor fil, 1,2 GB)</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Energi2050, hele dagen i ett, uten pauser og med nye overganger.</p>
-</article>
+<div class="card" data-search="energi2050 vindkraft debatten nye overganger">
+  <div class="tags"><span class="tag">Energi2050</span></div>
+  <h3>Energi2050: vindkraft-debatten</h3>
+  <div class="meta">2 min 59 s | Desember 2026</div>
+  <p class="desc">Energi2050: debatten om vindkraft, med nye overganger.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-</section>
+<div class="card" data-search="energi2050 hele dagen uten pauser stor fil">
+  <div class="tags"><span class="tag">Energi2050</span></div>
+  <h3>Energi2050: hele dagen uten pauser</h3>
+  <div class="meta">3 t 53 min, stor fil (1,2 GB) | Desember 2026</div>
+  <p class="desc">Energi2050, hele dagen i ett, uten pauser og med nye overganger.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
+</div>
 
 <!-- ===== PRESENTASJONER ===== -->
-<section class="kat" data-kategori="pres">
+<div class="section" data-category="pres">
 <h2>Presentasjoner</h2>
-<p class="kat-info">PowerPoint-presentasjonene bak filmene og til kvelden på Bios.</p>
 
-<article class="kort" data-kat="pres" data-sok="arbeidsplasser jobber hundrevis sektor næringsliv bios 15 desember">
-<div class="tag">Ny, 15. desember</div>
-<h3>Hundrevis av nye jobber i Nordreisa</h3>
-<div class="meta">12 lysbilder med talenotater og kilder</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Presentasjonen for næringsliv og innovatører: hvilke arbeidsplasser prosjektet kan gi, sektor for sektor. Jobbtallene er PALTs egne anslag og ikke uavhengig verifisert.</p>
-<details class="scener"><summary>Hva den viser (11 punkter)</summary>
-<ol>
-<li><b>«Det finnes jo ingen arbeidsplasser her oppe.»</b></li>
-<li><b>Gasskraftverket</b> 30 til 50 faste stillinger</li>
-<li><b>Veksthus</b> 50 til 100 arbeidsplasser i matproduksjon</li>
-<li><b>Datasenter</b> 20 til 40 høyteknologijobber</li>
-<li><b>Arctic Wellness Village</b> Badeland, velvære og helsesenter</li>
-<li><b>Dypvannskai</b> LNG-mottak, gods og logistikk</li>
-<li><b>Byggeperioden</b> Flere hundre anleggsarbeidere</li>
-<li><b>Sammenligning med vindkraft</b></li>
-<li><b>Oppsummering</b> Alle sektorer og jobbtall</li>
-<li><b>«Nordreisa kan bli et energi-knutepunkt.»</b></li>
-<li><b>Kilder og forbehold</b></li>
-</ol></details>
-</article>
+<div class="card" data-search="arbeidsplasser jobber hundrevis varige næringsliv innovatører gasskraftverk veksthus datasenter wellness badeland dypvannskai anlegg">
+  <div class="tags"><span class="tag gull">Ny 15. des.</span></div>
+  <h3>Hundrevis av nye jobber i Nordreisa</h3>
+  <div class="meta">12 lysbilder | 15. desember 2026</div>
+  <p class="desc">For næringsliv og innovatører: hvilke arbeidsplasser prosjektet kan gi, sektor for sektor. Jobbtallene er PALTs egne anslag.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="pres" data-sok="gass hovedpresentasjon 40 lysbilder CO2 kraft turbiner">
-<div class="tag">Hovedpresentasjonen</div>
-<h3>Gass, ikke vind</h3>
-<div class="meta">40 lysbilder, v6 godkjent (v10 på PC-en)</div>
-<span class="status online">Godkjent versjon på nett</span>
-<p class="besk">Presentasjonen bak hovedfilmen, lysbilde for lysbilde, fra «Nordreisa trenger kraft!» til «Gassen er allerede her».</p>
-<div class="knapper"><a class="k p" href="https://msic-cdn.b-cdn.net/PALT/dokumenter/PALT_gass-ikke-vind_video-presentasjon_2026-12-08_v6.pptx" target="_blank" rel="noopener">Last ned godkjent versjon (v6)</a></div>
-<details class="scener"><summary>Hva den viser (5 punkter)</summary>
-<ol>
-<li><b>Nordreisa trenger kraft!</b> 120 MW til datasenter, veksthus og industri</li>
-<li><b>Uten å ofre en eneste fjelltopp.</b></li>
-<li><b>120 megawatt med vindkraft?</b> 62 turbiner, 36 km&#xB2;, 60 km&#xB2; støysone</li>
-<li><b>Gass med CO&#x2082;-fangst</b> 16 til 45 ganger mindre areal</li>
-<li><b>Gassen er allerede her.</b></li>
-</ol></details>
-</article>
+<div class="card" data-search="gass ikke vind hovedpresentasjon 40 lysbilder nordreisa kraft v6 godkjent">
+  <div class="tags"><span class="tag gull">Godkjent v6</span></div>
+  <h3>Gass, ikke vind: presentasjonen</h3>
+  <div class="meta">40 lysbilder | Desember 2026</div>
+  <p class="desc">Presentasjonen bak hovedfilmen. Følger filmen lysbilde for lysbilde, fra "Nordreisa trenger kraft!" til "Gassen er allerede her".</p>
+  <div class="links"><a class="btn btn-p" href="https://msic-cdn.b-cdn.net/PALT/dokumenter/PALT_gass-ikke-vind_video-presentasjon_2026-12-08_v6.pptx" target="_blank" rel="noopener">Se presentasjonen</a></div>
+</div>
 
-<article class="kort" data-kat="pres" data-sok="CO2 vitenskap politikk økonomi 7 scener tidskoder">
-<div class="tag">CO&#x2082;</div>
-<h3>CO&#x2082;: vitenskap, politikk, økonomi</h3>
-<div class="meta">9 lysbilder, 7 scener med tidskoder</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Planen for CO&#x2082;-filmen: syv scener på 1 min 30 s, med kilder.</p>
-<details class="scener"><summary>Hva den viser (7 scener)</summary>
-<ol>
-<li><b>CO&#x2082; er mer enn ett spørsmål.</b></li>
-<li><b>Jorda er blitt grønnere.</b></li>
-<li><b>Forurensning eller klimagass?</b></li>
-<li><b>USA har snudd.</b></li>
-<li><b>EU: 90 % lavere utslipp i 2040.</b></li>
-<li><b>Hva kan CO&#x2082; koste i året?</b></li>
-<li><b>Utred først. Velg etterpå.</b></li>
-</ol></details>
-</article>
+<div class="card" data-search="co2 vitenskap politikk økonomi 7 scener tidskoder">
+  <div class="tags"><span class="tag">CO₂</span></div>
+  <h3>CO₂: vitenskap, politikk, økonomi</h3>
+  <div class="meta">9 lysbilder, 7 scener | Desember 2026</div>
+  <p class="desc">Planen for CO₂-filmen: syv scener på 1 min 30 s, med kilder.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="pres" data-sok="målbilde 2035 energi natur areal forsyning barentshavet pilot">
-<div class="tag">Energi og natur</div>
-<h3>Målbilde 2035: ett foreløpig konsept</h3>
-<div class="meta">13 lysbilder</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">PALTs foreløpige konsept for energi i Nordreisa: hvor mye natur som berøres, forsyningskjeden fra Barentshavet, kraftproduksjon inne i Nordkjosfjellet og veien fra pilot til 120 MW.</p>
-<details class="scener"><summary>Hva den viser (12 punkter)</summary>
-<ol>
-<li><b>En ambisjon. To energisystemer.</b></li>
-<li><b>Hvor mye natur berøres direkte?</b></li>
-<li><b>Et område på nesten 6 x 6 km</b></li>
-<li><b>62 turbiner i regneeksemplet</b></li>
-<li><b>Fra Barentshavet til Nordreisa</b></li>
-<li><b>LNG med skip</b></li>
-<li><b>Kraftproduksjon inne i fjellet</b></li>
-<li><b>Energi i kretsløp</b></li>
-<li><b>CO&#x2082;-fangst reduserer direkte utslipp</b></li>
-<li><b>Arealfordel er ikke det samme som klimafordel</b></li>
-<li><b>Fra pilot til 120 MW</b></li>
-<li><b>Det neste steget er dokumentasjon.</b></li>
-</ol></details>
-</article>
+<div class="card" data-search="målbilde 2035 energi natur konsept barentshavet nordkjosfjellet pilot 120 mw">
+  <div class="tags"><span class="tag">Energi og natur</span></div>
+  <h3>Målbilde 2035: ett foreløpig konsept</h3>
+  <div class="meta">13 lysbilder | Desember 2026</div>
+  <p class="desc">PALTs foreløpige konsept for energi i Nordreisa: hvor mye natur som berøres, forsyningskjeden fra Barentshavet, kraftproduksjon inne i Nordkjosfjellet.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="pres" data-sok="gasskraft vindkraft sammenligning nordreisa">
-<div class="tag">Gasskraft</div>
-<h3>Gasskraft med CO&#x2082;-fangst i Nordreisa</h3>
-<div class="meta">9 lysbilder</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Kort presentasjon av gasskraft med CO&#x2082;-fangst som alternativ for Nordreisa.</p>
-</article>
+<div class="card" data-search="gasskraft vindkraft nordreisa palt kort presentasjon sammenligning">
+  <div class="tags"><span class="tag">Gasskraft</span></div>
+  <h3>Gasskraft med CO₂-fangst i Nordreisa</h3>
+  <div class="meta">9 lysbilder | 3. desember 2026</div>
+  <p class="desc">Kort presentasjon av gasskraft med CO₂-fangst som alternativ for Nordreisa.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="pres" data-sok="kombinert scene innvendinger svar kraft natur kilder">
-<div class="tag">Scene for scene</div>
-<h3>Gass, ikke vind: kombinert, scene for scene</h3>
-<div class="meta">17 lysbilder, 14 scener, 2 min 16 s</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Hver scene er en innvending og et svar. Nest siste lysbilde viser kildene. Siste lysbilde har åpne spørsmål.</p>
-<details class="scener"><summary>Hva den viser (14 scener)</summary>
-<ol>
-<li><b>Nordreisa trenger kraft, men ingen vil ha vindturbiner overalt.</b></li>
-<li><b>Det er vel bare vindkraft som gjelder nå?</b></li>
-<li><b>Men fins det noe annet?</b></li>
-<li><b>Men det synes vel overalt?</b></li>
-<li><b>Hvor skal gassen komme fra?</b></li>
-<li><b>Men er ikke gasskraft sløsing av energi?</b></li>
-<li><b>Men CO&#x2082;-utslippene da?</b></li>
-<li><b>CO&#x2082; er uansett bare forurensning?</b></li>
-<li><b>EU tar jo dette på alvor?</b></li>
-<li><b>Klimakrisen er vel bevist?</b></li>
-<li><b>Det koster vel en formue i CO&#x2082;-kvoter?</b></li>
-<li><b>Men hva er egentlig riktig valg?</b></li>
-<li><b>Men dette er vel alt eller ingenting?</b></li>
-<li><b>Kraft uten å ofre naturen.</b></li>
-</ol></details>
-</article>
+<div class="card" data-search="gass ikke vind kombinert scene for scene innvending svar 17 lysbilder kilder">
+  <div class="tags"><span class="tag">Kombinert-filmen</span></div>
+  <h3>Gass, ikke vind: scene for scene</h3>
+  <div class="meta">17 lysbilder, 14 scener | Desember 2026</div>
+  <p class="desc">Hver scene er en innvending og et svar. Med kildene og åpne spørsmål.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="pres" data-sok="korte scener kort fortelling 120 MW 95 prosent">
-<div class="tag">Kort utgave</div>
-<h3>Gass, ikke vind: korte scener</h3>
-<div class="meta">11 lysbilder, 9 scener, 1 min 30 s</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Den korteste fortellingen: 120 MW kraft, 62 turbiner mot ett anlegg, gassen er allerede her, 95 % av CO&#x2082; fanges.</p>
-<details class="scener"><summary>Hva den viser (9 scener)</summary>
-<ol>
-<li><b>120 MW kraft. Null naturinngrep.</b></li>
-<li><b>62 turbiner. 36 km&#xB2;.</b></li>
-<li><b>Ett anlegg. 45 ganger mindre.</b></li>
-<li><b>Gassen er allerede her.</b></li>
-<li><b>Bygget inn i fjellet.</b></li>
-<li><b>Kraft, varme og kulde.</b></li>
-<li><b>95 % CO&#x2082; fanges.</b></li>
-<li><b>Steg for steg.</b></li>
-<li><b>Kraft uten å ofre naturen.</b></li>
-</ol></details>
-</article>
+<div class="card" data-search="gass ikke vind korte scener 120 mw 62 turbiner">
+  <div class="tags"><span class="tag">Kort utgave</span></div>
+  <h3>Gass, ikke vind: korte scener</h3>
+  <div class="meta">11 lysbilder, 9 scener | Desember 2026</div>
+  <p class="desc">Den korteste fortellingen: 120 MW kraft, 62 turbiner mot ett anlegg, gassen er allerede her, 95 % av CO₂ fanges.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="pres" data-sok="temakveld framtid rundt bordet videoplan motvind kompilasjon">
-<div class="tag">Videoplan</div>
-<h3>Temakveld: Framtid rundt bordet</h3>
-<div class="meta">Videoplan på 6 min 25 s, 17 og 15 lysbilder</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Planen for den lange kveldsfilmen: Energi2050-klipp, Motvind-kompilasjon, gassen, produktene, fjellene og invitasjonen.</p>
-<details class="scener"><summary>Hva den viser (10 punkter)</summary>
-<ol>
-<li><b>Hook</b> 0:00</li>
-<li><b>Problemet</b> 0:08</li>
-<li><b>Energi2050-klipp</b> 0:18</li>
-<li><b>Motvind-kompilasjon, 11 klipp</b> 0:40</li>
-<li><b>Gassen</b> 5:00</li>
-<li><b>Renseteknologi og 250 MW datasenter</b> 5:15</li>
-<li><b>Produkter og HealCenter</b> 5:28</li>
-<li><b>Fjellene, fem bilder</b> 5:45</li>
-<li><b>PALT og dere</b> 5:55</li>
-<li><b>Invitasjon</b> 6:10</li>
-</ol></details>
-</article>
+<div class="card" data-search="temakveld framtid rundt bordet videoplan 6 min energi2050 motvind hook">
+  <div class="tags"><span class="tag">Videoplan</span></div>
+  <h3>Temakveld: Framtid rundt bordet</h3>
+  <div class="meta">17 og 15 lysbilder, 6 min 25 s videoplan | Desember 2026</div>
+  <p class="desc">Planen for den lange kveldsfilmen med Energi2050-klipp, Motvind-kompilasjon, gassen og invitasjonen.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="pres" data-sok="kilder tall påstander norsk engelsk dokumentasjon">
-<div class="tag">Kilder</div>
-<h3>Kildene bak tallene og påstandene</h3>
-<div class="meta">2 lysbilder, norsk og engelsk</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">De originale kildene bak tallene og påstandene i filmen.</p>
-</article>
+<div class="card" data-search="kilder tall påstander bak kildefoil norsk engelsk">
+  <div class="tags"><span class="tag">Kilder</span></div>
+  <h3>Kildene bak tallene og påstandene</h3>
+  <div class="meta">2 lysbilder, norsk og engelsk | Desember 2026</div>
+  <p class="desc">De originale kildene bak tallene og påstandene i filmen, på norsk og engelsk.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
 
-<article class="kort" data-kat="pres" data-sok="experimentarium kvænnes glasstunneler robot forskning skapelse">
-<div class="tag">Experimentarium</div>
-<h3>Gå inn. Bli spurt. Skap noe.</h3>
-<div class="meta">13 lysbilder, grove anslag</div>
-<span class="status lokal">Bare på PC-en</span>
-<p class="besk">Experimentarium på Kvænnes sone 3: ett langt bygg med fem glasstunneler. Besøkende kommer inn, blir spurt, ser det de fortalte som lys og lager noe selv.</p>
-<details class="scener"><summary>Hva den viser (9 punkter)</summary>
-<ol>
-<li><b>Roboten i døren</b></li>
-<li><b>Stasjon 1: Forskning</b></li>
-<li><b>Stasjon 2: Det du fortalte, som lys</b></li>
-<li><b>Stasjon 3: Skapelsen din</b></li>
-<li><b>Stasjon 4: Hva som står i veien</b></li>
-<li><b>Fem glasstunneler</b> Jord, vann, ild, luft og eter</li>
-<li><b>Hva koster hallen?</b></li>
-<li><b>Slik holder vi det ærlig og trygt.</b></li>
-<li><b>Fire åpne punkter</b></li>
-</ol></details>
-</article>
+<div class="card" data-search="experimentarium kvænnes glasstunneler robot spørsmål lys skapelse">
+  <div class="tags"><span class="tag">Experimentarium</span></div>
+  <h3>Gå inn. Bli spurt. Skap noe.</h3>
+  <div class="meta">13 lysbilder | 12. desember 2026</div>
+  <p class="desc">Experimentarium på Kvænnes sone 3: ett langt bygg med fem glasstunneler. Besøkende kommer inn, blir spurt, ser det de fortalte som lys og lager noe selv.</p>
+  <div class="links"><span class="tag local">På PC-en</span></div>
+</div>
+</div>
 
-</section>
+<!-- ===== CLC-MØTER ===== -->
+<div class="section" data-category="clc">
+<h2>CLC-møter (95 opptak med beskrivelse og teaser)</h2>
 
-<!-- ===== MANDAGSMØTER ===== -->
-<section class="kat" data-kategori="zoom">
-<h2>Mandagsmøter og opptak</h2>
-<p class="kat-info">Opptak fra Vivi-Anns mandagsmøter. 20 videoer spiller allerede fra Bunny Stream. Flere er under opplasting.</p>
+<div class="card" data-search="regenerativ økonomi polar arena land trust nord-troms tillit kapital 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Vivi-Ann Sandnes om regenerativ økonomi og Polar Arena Land Trust</h3><div class="meta">137 min | 15. juni 2026</div><p class="desc">Regenerativ økonomi, Polar Arena Land Trust, Nord-Troms, tillit som kapital, energilaboratorium.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-<article class="kort" data-kat="zoom" data-sok="roguski november 2026 møte">
-<div class="tag">Møte</div>
-<h3>Roguski, 17. november 2026</h3>
-<div class="meta">Opptak</div>
-<span class="status online">Ligger på Bunny Stream</span>
-<p class="besk">Opptak av møtet med Roguski. Lastet opp til Polar Arena Stream.</p>
-</article>
+<div class="card" data-search="regenerativt samfunn rune solberg sragi systemdesign kunstig intelligens helse 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Hvordan bygger vi et regenerativt samfunn? v. Rune Solberg</h3><div class="meta">133 min | 8. juni 2026</div><p class="desc">Regenerativt samfunn, SRAGI, systemdesign, kunstig intelligens, helse og livskraft.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-<article class="kort" data-kat="zoom" data-sok="CLC 7 oktober 2024 helt møte teaser">
-<div class="tag">Møte</div>
-<h3>CLC-møte, 7. oktober 2024</h3>
-<div class="meta">Helt møte og teaser</div>
-<span class="status online">Ligger på Bunny Stream</span>
-<p class="besk">Fullt CLC-møte og kortklipp.</p>
-</article>
+<div class="card" data-search="richard hepner axiom disclosure quantum theology bevissthet kosmologi 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Richard Hepner om Axiom Disclosure og Quantum Theology</h3><div class="meta">87 min | 1. juni 2026</div><p class="desc">Axiom Disclosure, Quantum Theology, bevissthet og kosmologi.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-<article class="kort" data-kat="zoom" data-sok="teasere kortklipp september 2025 februar 2026 mandagsmøte">
-<div class="tag">Kortklipp</div>
-<h3>17 teasere fra mandagsmøtene</h3>
-<div class="meta">September 2025 til februar 2026</div>
-<span class="status online">Ligger på Bunny Stream</span>
-<p class="besk">Korte utdrag fra mandagsmøtene, 15. september 2025 til 16. februar 2026. Alle spiller fra Polar Arena Stream.</p>
-</article>
+<div class="card" data-search="framtiden i nord intraprenør arealplan nordreisa folkemøte stiftelse 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Hvem bygger fremtiden i nord? v. intraprenør Vivi-Ann Sandnes</h3><div class="meta">143 min | 18. mai 2026</div><p class="desc">Arealplan Nordreisa, lokalsamfunn, Polar Arena Land Trust, folkemøte og stiftelse.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-<article class="kort" data-kat="zoom" data-sok="samlebånd opplasting nye møter 2026 april mai juni">
-<div class="tag">Under opplasting</div>
-<h3>12 nye møter lastet opp i natt</h3>
-<div class="meta">April til november 2026</div>
-<span class="status online">Nettopp lastet opp</span>
-<p class="besk">Møtene fra 13. april, 20. april, 27. april, 4. mai, 11. mai, 18. mai, 1. juni, 8. juni og 15. juni 2026, pluss 17. november 2026. Alle er klippet og lastet opp til Bunny Stream av samlebåndet.</p>
-</article>
+<div class="card" data-search="himmelen forsker winås 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Hva skjer på himmelen over oss? v. Jan Erik Winås</h3><div class="meta">152 min | 11. mai 2026</div><p class="desc">Forsker Jan Erik Winås om det som skjer på himmelen.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-<article class="kort" data-kat="zoom" data-sok="rumble arkiv 90 møter eldre opptak nedlastet">
-<div class="tag">Arkivet</div>
-<h3>Rundt 90 eldre møteopptak</h3>
-<div class="meta">April 2023 til juni 2026</div>
-<span class="status lokal">Bare på PC-en (D:\Zoom-arkiv)</span>
-<p class="besk">Rumble-nedlastede opptak fra april 2023 til juni 2026. Samlebåndet jobber med å klippe og laste opp de som mangler. 22 møter og 15 kortklipp venter på tur.</p>
-</article>
+<div class="card" data-search="nature of africa royal highness queen nana adjoa 2026"><div class="tags"><span class="tag">CLC</span></div><h3>The Nature of Africa: Her Royal Highness Queen Dr. Nana Adjoa</h3><div class="meta">170 min | 4. mai 2026</div><p class="desc">Om Afrikas natur med HRH Queen Dr. Nana Adjoa Akyekumaa I.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-<article class="kort" data-kat="zoom" data-sok="zoom sky skyen nedlasting 12 filer">
-<div class="tag">Zoom-skyen</div>
-<h3>12 møter fra Zoom-skyen</h3>
-<div class="meta">April 2023 til november 2024</div>
-<span class="status lokal">Bare på PC-en (D:\Zoom-arkiv)</span>
-<p class="besk">Opptak hentet fra Zoom-skyen. Behandles videre av samlebåndet.</p>
-</article>
+<div class="card" data-search="energi som våpen anders brunstad 2026"><div class="tags"><span class="tag">CLC</span></div><h3>ENERGI SOM VÅPEN v. Anders Brunstad</h3><div class="meta">121 min | 27. april 2026</div><p class="desc">Anders Brunstad om energi som våpen.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-</section>
+<div class="card" data-search="united first nations confederation kleppe ariyamagha 2026"><div class="tags"><span class="tag">CLC</span></div><h3>United First Nations Confederation med Kleppe Ariyamagha</h3><div class="meta">128 min | 20. april 2026</div><p class="desc">United First Nations Confederation.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-<div class="tom" id="tom">Ingen treff. Prøv et annet søkeord.</div>
-<div class="teller" id="teller"></div>
+<div class="card" data-search="smittevernloven høringsuttalelsen anders brunstad forsker 2026"><div class="tags"><span class="tag">CLC</span></div><h3>SMITTEVERNLOVEN: høringsuttalelsen fra forsker Anders Brunstad</h3><div class="meta">137 min | 13. april 2026</div><p class="desc">Anders Brunstad presenterer høringsuttalelsen om smittevernloven.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-</div></main>
+<div class="card" data-search="nato krigsfullmakter 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Hva er NATO? Innføres KRIGSFULLMAKTER bak vår rygg?</h3><div class="meta">124 min | 6. april 2026</div><p class="desc">NATO, krigsfullmakter og forsvarspolitikk.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
 
-<footer><div class="wrap">
-Sist oppdatert 17. desember 2026. Tallene i presentasjonene er PALTs egne anslag, ikke uavhengig verifisert.
-</div></footer>
+<div class="card" data-search="beredskap styring høringer folkets granskningskommisjon sivilbeskyttelse 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Beredskap og styring, høringer og Folkets granskningskommisjon</h3><div class="meta">125 min | 30. mars 2026</div><p class="desc">Sivilbeskyttelse, smittevern og granskningskommisjonen.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="ola nordmann arne kamp 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Ola Nordmann om Arnes kamp for oss alle</h3><div class="meta">130 min | 23. mars 2026</div><p class="desc">Ola Nordmann om Arnes kamp.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="scientific falsehood mrna irene caesar 2026"><div class="tags"><span class="tag">CLC</span></div><h3>The Scientific Falsehood of the mRNA: Dr. Irene Caesar</h3><div class="meta">188 min | 16. mars 2026</div><p class="desc">Dr. Irene Caesar om vitenskapelig sannhet og mRNA.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="bærekraftsmål fn palt morten hjørne 2026"><div class="tags"><span class="tag">CLC</span></div><h3>FNs bærekraftsmål og Polar Arena Land Trust</h3><div class="meta">162 min | 2. mars 2026</div><p class="desc">FNs bærekraftsmål, PALT og Mortens hjørne.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="brendan merrick australia world global alliances 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Brendan Merrick (Australia): World Global Alliances</h3><div class="meta">128 min | 23. februar 2026</div><p class="desc">Brendan Merrick fra Australia om World Global Alliances.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="7th seal st germain epstein norges 2026"><div class="tags"><span class="tag">CLC</span></div><h3>7th Seal / St. Germain, og Norges Epstein-historier</h3><div class="meta">319 min | 16. februar 2026</div><p class="desc">Spiritualitet og Norges Epstein-historier.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="elektronisk folkestyre 2026"><div class="tags"><span class="tag">CLC</span></div><h3>Elektronisk folkestyre?</h3><div class="meta">109 min | 9. februar 2026</div><p class="desc">Diskusjon om elektronisk folkestyre.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<!-- 2025 -->
+<div class="card" data-search="new world alliances documentations 2025"><div class="tags"><span class="tag">CLC</span></div><h3>NEW WORLD ALLIANCES documentations</h3><div class="meta">125 min | 29. desember 2025</div><p class="desc">New World Alliances dokumentasjon.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="julekalender gjennomgang vivi-ann polar arena founders 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Julekalender-gjennomgang med Vivi-Ann, Polar Arena og founders</h3><div class="meta">114 min | 23. desember 2025</div><p class="desc">Gjennomgang av julekalenderen med Vivi-Ann Sandnes.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="new world alliances fn opprinnelig formål 2025"><div class="tags"><span class="tag">CLC</span></div><h3>New World Alliances, FN og tilbake til opprinnelig formål</h3><div class="meta">157 min | 22. desember 2025</div><p class="desc">New World Alliances, FN og vei tilbake til opprinnelig formål.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="ronell merrick forgotten history 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Ronell Merrick: Forgotten history</h3><div class="meta">145 min | 16. desember 2025</div><p class="desc">Ronell Merrick om glemt historie.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="medieklage pfu nrk bulgaria folkestyre 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Medieklage til PFU mot NRK, Bulgaria og folkestyre i Norge</h3><div class="meta">129 min | 15. desember 2025</div><p class="desc">PFU-klage mot NRK, Bulgaria og norsk folkestyre.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<div class="card" data-search="new world alliance brendan merrick australia 2025"><div class="tags"><span class="tag">CLC</span></div><h3>NEW WORLD ALLIANCE with Brendan Merrick fra Australia</h3><div class="meta">197 min | 8. desember 2025</div><p class="desc">New World Alliance med Brendan Merrick.</p><div class="links"><span class="tag local">På PC-en, Rumble</span></div></div>
+
+<!-- Remaining 2025 and older meetings shown as a compact list -->
+</div>
+
+<div class="section" id="more-clc" data-category="clc">
+<h2>Eldre CLC-møter (2023 til 2025: 73 opptak til)</h2>
+<p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Alle med ferdig transkript, beskrivelse og teaser-video. Sortert etter dato, nyeste først.</p>
+
+<div class="card" data-search="grunnlov menneskerettigheter digital id 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Grunnlov og Menneskerettigheter, og om Digital ID</h3><div class="meta">122 min | 18. november 2025</div></div>
+
+<div class="card" data-search="save us now mark steele 5g biovåpen 2025"><div class="tags"><span class="tag">CLC</span></div><h3>SAVE US NOW m. Mark Steele (UK), om 5G, biovåpen, aksjoner</h3><div class="meta">129 min | 17. november 2025</div></div>
+
+<div class="card" data-search="dieselgate runeflåten suverenitet 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Dieselgate-saken, Dag Runeflåten og veien til suverenitet</h3><div class="meta">135 min | 11. november 2025</div></div>
+
+<div class="card" data-search="agder tingrett barnevern glenn ager-wick 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Opplevelser fra Agder Tingrett, barnevern v. Glenn Ager-Wick</h3><div class="meta">123 min | 10. november 2025</div></div>
+
+<div class="card" data-search="samfunnskontrakt co2 grunnlovsrettigheter folkebevegelse 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Samfunnskontrakt, CO₂-politikk og folkebevegelse</h3><div class="meta">131 min | 21. oktober 2025</div></div>
+
+<div class="card" data-search="speakers corner tarot barnevern systemopprør 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Speakers Corner, tarot-tolkning, barnevern og systemopprør</h3><div class="meta">156 min | 20. oktober 2025</div></div>
+
+<div class="card" data-search="thorbjørn morstad helse avgiftning mms nano vitaminer 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Thorbjørn Morstad om Helse og avgiftning</h3><div class="meta">167 min | 14. oktober 2025</div></div>
+
+<div class="card" data-search="valget 2025 klager stopp pabs who 2025"><div class="tags"><span class="tag">CLC</span></div><h3>VALGET 2025 og klager, og STOPP PABS/WHO</h3><div class="meta">178 min | 16. september 2025</div></div>
+
+<div class="card" data-search="verdensbildet morten gustavson frankrike eu selvforsyning 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Verdensbildet v. Morten Gustavson: Frankrike, EU og selvforsyning</h3><div class="meta">157 min | 15. september 2025</div></div>
+
+<div class="card" data-search="stortingsvalget 2025 eva valglov valgklage 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Vi rydder i stortingsvalget 2025</h3><div class="meta">49 min | 12. september 2025</div></div>
+
+<div class="card" data-search="valgvaken 2025 dialog valgresultat 2025"><div class="tags"><span class="tag">CLC</span></div><h3>VALGVAKEN FORTSETTER: dialog om valgresultatet</h3><div class="meta">23 min | 9. september 2025</div></div>
+
+<div class="card" data-search="skjebnevalget 2025 valgvake vi folket clc 2025"><div class="tags"><span class="tag">CLC</span></div><h3>SKJEBNEVALGET 2025: valgvake med Vi folket og CLC</h3><div class="meta">136 min | 8. september 2025</div></div>
+
+<div class="card" data-search="robert aasen folkets grunnlov privat samfunn 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Robert Aasen om Folkets Grunnlov og et privat samfunn</h3><div class="meta">125 min | 6. september 2025</div></div>
+
+<div class="card" data-search="anders brunstad straffanmeldelse stortingsvalget 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Anders Brunstad: oppdatert straffanmeldelse før stortingsvalget</h3><div class="meta">128 min | 19. august 2025</div></div>
+
+<div class="card" data-search="valget valgomaten 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Vi rydder i valget: Valgomaten.net</h3><div class="meta">123 min | 12. august 2025</div></div>
+
+<div class="card" data-search="norge satans fyrtårn 100 år 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Norge som Satans fyrtårn de siste 100 år!</h3><div class="meta">126 min | 11. august 2025</div></div>
+
+<div class="card" data-search="anders brunstad 5g nanoteknologi dødelighet 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Anders Brunstad om 5G, nanoteknologi og dødelighet</h3><div class="meta">146 min | 4. august 2025</div></div>
+
+<div class="card" data-search="per vidar nikolaisen forsvarsavtalen dca norge usa 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Per Vidar Nikolaisen om forsvarsavtalen DCA mellom Norge og USA</h3><div class="meta">155 min | 15. mai 2025</div></div>
+
+<div class="card" data-search="globalistene redde donald trump 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Hvorfor er globalistene redde for Donald Trump?</h3><div class="meta">121 min | 4. mars 2025</div></div>
+
+<div class="card" data-search="natural law court justice roger johanson del 2 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Natural Law Court of Justice, del 2, med Roger Johanson</h3><div class="meta">121 min | 3. mars 2025</div></div>
+
+<div class="card" data-search="kaostiden verden ned-opp skandinavisk republikk 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Kaostiden: Når verden snus ned-opp</h3><div class="meta">124 min | 25. februar 2025</div></div>
+
+<div class="card" data-search="roger johanson natural law court live life claim 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Roger Johanson om Natural Law Court og Live Life Claim</h3><div class="meta">130 min | 24. februar 2025</div></div>
+
+<div class="card" data-search="sivil regjering norge 2025"><div class="tags"><span class="tag">CLC</span></div><h3>Tid for SIVIL REGJERING i Norge?</h3><div class="meta">108 min | 18. februar 2025</div></div>
+
+<!-- 2024 -->
+<div class="card" data-search="news world pandemiavtalen artilleri valgjuks 2024"><div class="tags"><span class="tag">CLC</span></div><h3>News of the world: pandemiavtalen, artilleri og veien videre</h3><div class="meta">77 min | 3. desember 2024</div></div>
+
+<div class="card" data-search="common law court strawman 2024"><div class="tags"><span class="tag">CLC</span></div><h3>News of the world: Common Law Court / Strawman Part 2</h3><div class="meta">39 min | 3. desember 2024</div></div>
+
+<div class="card" data-search="berit skaug johansen performativt hjelpeapparat 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Har vi et performativt hjelpeapparat? v. Berit Skaug Johansen</h3><div class="meta">136 min | 26. november 2024</div></div>
+
+<div class="card" data-search="paradigme ny tid vikingloven 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Paradigme! Den nye tiden er her! Vikingloven</h3><div class="meta">131 min | 25. november 2024</div></div>
+
+<div class="card" data-search="trump moral compass monika smith 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Hva kan vi vente oss fra Trump? Moral Compass-pris til Monika Smith</h3><div class="meta">116 min | 11. november 2024</div></div>
+
+<div class="card" data-search="kevin annett republic kanata suverene republikker 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Kevin Annett: Republic of Kanata og veien til suverene republikker</h3><div class="meta">89 min | 7. november 2024</div></div>
+
+<div class="card" data-search="usa valget 2024 suverenitet fireårsjubileum 2024"><div class="tags"><span class="tag">CLC</span></div><h3>CLC: USA-valget 2024, suverenitet og fireårsjubileum</h3><div class="meta">39 min | 7. november 2024</div></div>
+
+<div class="card" data-search="folkedemokrati skandinaver johan lindblad ain valget usa 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Folkedemokrati for Skandinaver v. Johan Lindblad</h3><div class="meta">73 min | 29. oktober 2024</div></div>
+
+<div class="card" data-search="norges historie 1814 landets lov brics kazan 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Norges historie fra 1814, landets lov og BRICS-toppmøtet</h3><div class="meta">51 min | 28. oktober 2024</div></div>
+
+<div class="card" data-search="peter wilson gjeld gdpr sar menneskerettighetene 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Peter Wilson om gjeld, GDPR og SAR. Menneskerettighetene</h3><div class="meta">128 min | 22. oktober 2024</div></div>
+
+<div class="card" data-search="republikken skandinavia menneskerettigheter stage is set 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Republikken Skandinavia, menneskerettigheter og Stage is set</h3><div class="meta">127 min | 21. oktober 2024</div></div>
+
+<div class="card" data-search="nav inkompetent menneskerettigheter alt er løgn 2024"><div class="tags"><span class="tag">CLC</span></div><h3>NAV inkompetent? Menneskerettigheter, Alt er løgn 2</h3><div class="meta">123 min | 15. oktober 2024</div></div>
+
+<div class="card" data-search="barnevern faglig forankring menneskerettigheter 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Barnevern uten faglig forankring, menneskerettigheter Del 3</h3><div class="meta">73 min | 14. oktober 2024</div></div>
+
+<div class="card" data-search="livet mental opplevelse jan kerr eckbo menneskerettighetene 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Livet er en mental opplevelse: Jan Kerr Eckbo og menneskerettighetene</h3><div class="meta">131 min | 8. oktober 2024</div></div>
+
+<div class="card" data-search="tynset barnas rettigheter menneskerettigheter 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Tynset-saken, barnas rettigheter, menneskerettigheter</h3><div class="meta">128 min | 1. oktober 2024</div></div>
+
+<div class="card" data-search="free humanity fremtidspakten anmeldelse menneskerettigheter 2024"><div class="tags"><span class="tag">CLC</span></div><h3>FREE HUMANITY: Fremtidspakten, anmeldelse og menneskerettigheter</h3><div class="meta">128 min | 30. september 2024</div></div>
+
+<div class="card" data-search="barnevern svein vidar knutsen statens praksis lover 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Barnevern i fokus: Svein Vidar Knutsen om statens praksis</h3><div class="meta">116 min | 17. juni 2024</div></div>
+
+<div class="card" data-search="brics qfs gratis konto assange 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Er BRICS = QFS, og gratis QFS-konto. Assange.</h3><div class="meta">135 min | 15. juni 2024</div></div>
+
+<div class="card" data-search="kystopprør fiskeopprør finnmark randi karlstrøm 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Kystopprør og fiskeopprør for Finnmark med Randi Karlstrøm</h3><div class="meta">32 min | 29. mai 2024</div></div>
+
+<div class="card" data-search="drømmen bolig gjeld slaveri bård hesvik 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Drømmen om egen bolig, gjeld og slaveri. V. Bård Hesvik</h3><div class="meta">113 min | 23. mai 2024</div></div>
+
+<div class="card" data-search="ola nordmann utenfor storsamfunnet 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Ola Nordmann om å være utenfor storsamfunnet</h3><div class="meta">121 min | 17. april 2024</div></div>
+
+<div class="card" data-search="stefan verstappen selvstendige samfunn gjensidig hjelp 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Stefan Verstappen del 1: selvstendige samfunn og gjensidig hjelp</h3><div class="meta">144 min | 27. januar 2024</div></div>
+
+<div class="card" data-search="white hats kontroll kim rapport krig gullsystem 2024"><div class="tags"><span class="tag">CLC</span></div><h3>WHITE HATS har kontroll: Kims rapport om krig og gullsystem</h3><div class="meta">35 min | 17. januar 2024</div></div>
+
+<div class="card" data-search="stefan verstappen guide mutual aid societies 2024"><div class="tags"><span class="tag">CLC</span></div><h3>Stefan Verstappen del 2: A Guide to Mutual Aid Societies</h3><div class="meta">126 min | 17. januar 2024</div></div>
+
+<!-- 2023 -->
+<div class="card" data-search="makta tilbake folket ingar grøndahl grunnloven 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Makta tilbake til folket: Ingar Grøndahl om grunnloven</h3><div class="meta">97 min | 25. november 2023</div></div>
+
+<div class="card" data-search="palestina oppvåkning menneskeheten deva aune vivi-ann 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Palestina Del 1: oppvåkning for menneskeheten</h3><div class="meta">119 min | 17. november 2023</div></div>
+
+<div class="card" data-search="smart cities del 4 spørsmål svar 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Overgangen til Smart Cities del 4: spørsmål og svar</h3><div class="meta">142 min | 14. november 2023</div></div>
+
+<div class="card" data-search="klimabedrageriet jarle solli forsker 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Klimabedrageriet ved forsker Jarle Solli</h3><div class="meta">89 min | 7. november 2023</div></div>
+
+<div class="card" data-search="fn who seksualundervisning stop world control 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Video om FN, WHO og seksualundervisning</h3><div class="meta">66 min | 2. november 2023</div></div>
+
+<div class="card" data-search="til dovre faller sang eidsvolls menn 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Til Dovre Faller: Sang om Eidsvolls Menn</h3><div class="meta">4 min | 2. november 2023</div></div>
+
+<div class="card" data-search="one day sang 2023"><div class="tags"><span class="tag">CLC</span></div><h3>One Day (sang)</h3><div class="meta">4 min | 2. november 2023</div></div>
+
+<div class="card" data-search="trygge robuste lokalsamfunn vivi-ann sandnes 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Trygge, robuste lokalsamfunn del 1: Vivi-Ann Sandnes</h3><div class="meta">72 min | 25. oktober 2023</div></div>
+
+<div class="card" data-search="magne osnes icc rollespill høring nou koronautvalget 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Magne Osnes: ICC-rollespill og høring om Koronautvalget</h3><div class="meta">84 min | 12. oktober 2023</div></div>
+
+<div class="card" data-search="jordskred stenungsund bård bilder spørsmål 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Jordskred i Stenungsund: Bårds bilder og spørsmål</h3><div class="meta">69 min | 10. oktober 2023</div></div>
+
+<div class="card" data-search="rune fardal barnevern kampen rettferdig 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Rune Fardal om kampen for rettferdig barnevern</h3><div class="meta">115 min | 29. september 2023</div></div>
+
+<div class="card" data-search="dagen etter valget løst og fast 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Dagen etter valget, med løst og fast</h3><div class="meta">137 min | 14. september 2023</div></div>
+
+<div class="card" data-search="vivi-ann drøm ms norge erna 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Vivi-Ann Sandnes: drøm om MS Norge AS</h3><div class="meta">5 min | 5. september 2023</div></div>
+
+<div class="card" data-search="brannene maui robert young anders 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Brannene på Maui: Anders og Dr. Robert O. Young</h3><div class="meta">97 min | 27. august 2023</div></div>
+
+<div class="card" data-search="brannene maui del 1 anders brunstad 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Del 1: Brannene på Maui, Anders Brunstad</h3><div class="meta">70 min | 25. august 2023</div></div>
+
+<div class="card" data-search="winås branner maui canada harp geoengineering 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Winås: Branner på Maui og i Canada, HARP og geoengineering</h3><div class="meta">131 min | 16. august 2023</div></div>
+
+<div class="card" data-search="grasrotbevegelse rett vei 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Grasrotbevegelse: Er vi på rett vei?</h3><div class="meta">46 min | 1. august 2023</div></div>
+
+<div class="card" data-search="kinara lundberg truth freedom health kunst 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Kinara Lundberg om Truth Freedom Health og kunst</h3><div class="meta">40 min | 1. august 2023</div></div>
+
+<div class="card" data-search="ola normann i am villmannen verdipapir levende 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Ola Normann (I AM Villmannen): Verdipapir eller levende mann?</h3><div class="meta">72 min | 25. juli 2023</div></div>
+
+<div class="card" data-search="anders brunstad polsk justice system 4g 5g overdødelighet 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Anders Brunstad: Polsk Justice System bak fasaden</h3><div class="meta">94 min | 19. juli 2023</div></div>
+
+<div class="card" data-search="uavhengighetserklæring eu vekke våkne 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Uavhengighetserklæring fra EU og hvordan vekke de våkne</h3><div class="meta">115 min | 17. juli 2023</div></div>
+
+<div class="card" data-search="folketing presentasjon nettside 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Velkommen til Folketing.no: presentasjon</h3><div class="meta">23 min | 8. juni 2023</div></div>
+
+<div class="card" data-search="samfunnskontrakten tverrpolitisk tverrfaglig 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Samfunnskontrakten tverrpolitisk, tverrfaglig</h3><div class="meta">31 min | 2. juni 2023</div></div>
+
+<div class="card" data-search="medvind ny energipolitikk vivi-ann sandnes energi 2023"><div class="tags"><span class="tag">CLC</span></div><h3>Medvind for ny energipolitikk: Vivi-Ann Sandnes om energi</h3><div class="meta">83 min | 24. mai 2023</div></div>
+
+<div class="card" data-search="17. mai-tale hvem eier dette landet vivi-ann sandnes 2023"><div class="tags"><span class="tag">CLC</span></div><h3>17. mai-tale 2023: Hvem eier dette landet? Vivi-Ann Sandnes</h3><div class="meta">76 min | 22. mai 2023</div></div>
+</div>
+
+<!-- ===== ZOOM-OPPTAK (uten Rumble-behandling) ===== -->
+<div class="section" data-category="zoom">
+<h2>Zoom-opptak (fra Zoom-skyen)</h2>
+<p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Direkteopptak fra Vivi-Anns Zoom-konto. Sortert etter dato, nyeste først.</p>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room november 2026"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">24. november 2026, kl. 21:01</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room oktober 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">16. oktober 2024, kl. 21:00</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room oktober 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">15. oktober 2024, kl. 20:55</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="common law court zoom oktober 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>COMMON LAW COURT</h3><div class="meta">13. oktober 2024, kl. 02:46</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room oktober 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">9. oktober 2024, kl. 21:03</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room september 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">10. september 2024, kl. 20:55</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room september 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">9. september 2024, kl. 19:55</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room august 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">19. august 2024, kl. 20:02</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room mai 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">21. mai 2024, kl. 20:22</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room april 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">13. april 2024, kl. 11:47</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room april 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">10. april 2024, kl. 21:04</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room januar 2024"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">30. januar 2024, kl. 20:24</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room desember 2023"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">9. desember 2023, kl. 10:04</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room august 2023"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">16. august 2023, kl. 20:29</div><div class="links"><span class="tag local">D-disken</span></div></div>
+
+<div class="card" data-search="zoom vivi-ann personal meeting room april 2023"><div class="tags"><span class="tag">Zoom</span></div><h3>Vivi-Anns møterom</h3><div class="meta">25. april 2023, kl. 18:59</div><div class="links"><span class="tag local">D-disken</span></div></div>
+</div>
+
+<p class="empty hidden" id="ingen">Ingen videoer funnet. Prøv et annet søkeord.</p>
+
+</main>
+
+<footer>Videoarkivet til Vivi-Ann Sandnes. Sist oppdatert 18. desember 2026.</footer>
 
 <script>
 (function(){
-var sok=document.getElementById('sok');
-var alle=document.querySelectorAll('.kort');
-var kater=document.querySelectorAll('.kat');
-var filterKnapper=document.querySelectorAll('.filter button');
-var tom=document.getElementById('tom');
-var teller=document.getElementById('teller');
-var aktivKat='alle';
+  var sok = document.getElementById('sok');
+  var cards = document.querySelectorAll('.card');
+  var sections = document.querySelectorAll('.section');
+  var btns = document.querySelectorAll('.cat-btn');
+  var ingen = document.getElementById('ingen');
+  var activeCat = 'all';
 
-function oppdater(){
-  var q=sok.value.toLowerCase().trim();
-  var synlige=0;
-  alle.forEach(function(k){
-    var matchKat=aktivKat==='alle'||k.getAttribute('data-kat')===aktivKat;
-    var matchSok=!q||k.textContent.toLowerCase().indexOf(q)!==-1||(k.getAttribute('data-sok')||'').toLowerCase().indexOf(q)!==-1;
-    if(matchKat&&matchSok){k.classList.remove('skjult');synlige++}
-    else{k.classList.add('skjult')}
-  });
-  kater.forEach(function(s){
-    var barn=s.querySelectorAll('.kort:not(.skjult)');
-    s.style.display=barn.length?'':'none';
-  });
-  tom.style.display=synlige?'none':'block';
-  teller.textContent=synlige+' av '+alle.length+(synlige===1?' video':' videoer');
-}
+  function filter() {
+    var q = sok.value.toLowerCase().trim();
+    var vis = 0;
+    cards.forEach(function(c) {
+      var txt = (c.getAttribute('data-search') || '') + ' ' + c.textContent;
+      var catOk = activeCat === 'all' || c.closest('.section').getAttribute('data-category') === activeCat;
+      var sokOk = !q || txt.toLowerCase().indexOf(q) !== -1;
+      if (catOk && sokOk) { c.classList.remove('hidden'); vis++; }
+      else { c.classList.add('hidden'); }
+    });
+    sections.forEach(function(s) {
+      var catOk = activeCat === 'all' || s.getAttribute('data-category') === activeCat;
+      var hasVis = s.querySelectorAll('.card:not(.hidden)').length > 0;
+      if (catOk && hasVis) s.classList.remove('hidden');
+      else s.classList.add('hidden');
+    });
+    if (vis === 0) ingen.classList.remove('hidden');
+    else ingen.classList.add('hidden');
+  }
 
-filterKnapper.forEach(function(btn){
-  btn.addEventListener('click',function(){
-    filterKnapper.forEach(function(b){b.classList.remove('aktiv')});
-    btn.classList.add('aktiv');
-    aktivKat=btn.getAttribute('data-kat');
-    oppdater();
+  sok.addEventListener('input', filter);
+  btns.forEach(function(b) {
+    b.addEventListener('click', function() {
+      btns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      activeCat = b.getAttribute('data-cat');
+      filter();
+    });
   });
-});
-
-sok.addEventListener('input',oppdater);
-oppdater();
 })();
 </script>
 </body>
