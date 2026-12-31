@@ -57,7 +57,10 @@ main{max-width:1200px;margin:0 auto;padding:0 20px 40px}
 
 .mote .info{padding:14px 16px}
 .mote .info h3{font-size:15px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mote .info .dato{font-size:12px;color:var(--dempet);margin-bottom:10px}
+.mote .info .dato{font-size:12px;color:var(--dempet);margin-bottom:6px}
+.mote .info .besk{font-size:12px;color:var(--dempet);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px}
+.mote .info .besk.open{-webkit-line-clamp:unset;display:block}
+.mote .info .lesmer{font-size:11px;color:var(--gull);cursor:pointer;border:none;background:none;padding:0;margin-bottom:4px}
 
 .mote .knapper{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 14px}
 .mote .knapper button{font-size:12px;padding:7px 14px;border-radius:6px;cursor:pointer;transition:.15s;font-weight:500}
@@ -193,7 +196,7 @@ var rekkef=[];
 videoer.forEach(function(v){
 var nok=normaliser(v.tittel);
 if(!kart[nok]){
-kart[nok]={teaser:null,hel:null,tittel:'',kategori:'',dato:''};
+kart[nok]={teaser:null,hel:null,tittel:'',kategori:'',dato:'',beskrivelse:''};
 rekkef.push(nok);
 }
 var g=kart[nok];
@@ -202,6 +205,7 @@ g.teaser=v;
 }else{
 g.hel=v;
 }
+if(v.beskrivelse&&!g.beskrivelse)g.beskrivelse=v.beskrivelse;
 });
 var resultat=[];
 rekkef.forEach(function(nok){
@@ -244,6 +248,7 @@ merke+
 '<div class="info">'+
 '<h3>'+g.tittel.replace(/</g,'&lt;')+'</h3>'+
 '<div class="dato">'+hentDato(thumbVideo)+'</div>'+
+(g.beskrivelse?'<div class="besk">'+g.beskrivelse.replace(/</g,'&lt;').replace(/\n/g,' ')+'</div>':'')+
 '</div>'+
 '<div class="knapper">';
 
@@ -327,7 +332,7 @@ var el=kort[i];
 var g=el._data;
 if(!g)continue;
 var matchKat=aktivKat==='alle'||g.kategori===aktivKat;
-var matchSok=!q||g.tittel.toLowerCase().indexOf(q)!==-1;
+var matchSok=!q||g.tittel.toLowerCase().indexOf(q)!==-1||(g.beskrivelse&&g.beskrivelse.toLowerCase().indexOf(q)!==-1);
 if(matchKat&&matchSok){
 el.style.display='';
 synlige++;
