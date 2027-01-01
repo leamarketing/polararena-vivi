@@ -639,16 +639,6 @@
   "beskrivelse": "Møtet i CLC-gruppen 12. september 2025 handlet om stortingsvalget 2025 og påstander om svakheter i valgsystemet. Det åpnet med en video der en deltaker snakker med ChatGPT om hvordan valgfusk i teorien kan foregå, og om hvem som har tilgang til valgadministrasjonssystemet EVA. Deretter gikk en deltaker (navn uklart i opptaket) gjennom dokumenter og grafer som kan brukes i anmeldelser. Temaene var Kruse Larsen-nettverket, EVA, NIS 2, Bypass, PST, ny valglov og kravene til å stille liste. Vivi-Ann"
  },
  {
-  "guid": "7ac8f0dd-d203-4245-8031-d90c4316fe84",
-  "tittel": "13.5.23 8.mai-tale 2023: Samarbeid i Nord - Vivi-Ann Sandnes [2023-05-13]",
-  "kategori": "Fellesskap",
-  "samling": "Andre møter",
-  "sek": 0,
-  "dato": "2026-12-20",
-  "status": 6,
-  "beskrivelse": "Vivi-Ann Sandnes holder en tale i anledning 8. mai i et Zoom-møte i gruppen CLC. Hun viser en kort film om brent jord-taktikken i Nord-Troms og Finnmark og forteller om sin families erfaring fra krigen. Sandnes mener at den røde armé og russiske soldater frigjorde Øst-Finnmark og Nord-Troms, og hun omtaler minnesmerker i Norge. Hun beskriver sin rolle i oppstarten av Barentssamarbeidet på 1990-tallet. Hun hevder at folk-til-folk-samarbeidet senere ble overtatt av politiske og overnasjonale prose"
- },
- {
   "guid": "5cdf48fb-893d-49d0-afe8-f800a17a1f99",
   "tittel": "Teaser: 4.1.22 Innføring om Common Law Court, to statsborgerskap og folkedomstol",
   "kategori": "CLC",
@@ -2820,12 +2810,13 @@
  },
  {
   "guid": "00add186-e3ac-4894-9ee9-24903955e1f4",
-  "tittel": "17.11.26: James Roguski om forbud mot å blokkere sola (hele møtet) [2026-11-17_2100]",
+  "tittel": "17.11.26: James Roguski om forbud mot å blokkere sola",
   "kategori": "PALT",
   "samling": "PALT",
   "sek": 7734,
   "dato": "2026-12-16",
-  "status": 4
+  "status": 4,
+  "gruppe": "roguski"
  },
  {
   "guid": "cda82acf-7370-4d10-b565-1312601de37a",
@@ -2907,15 +2898,6 @@
   "beskrivelse": "Zoom-møte i CLC-gruppen mandag 27. april 2026, ledet av Vivi-Ann Sandnes. Gjest var Anders Brunstad, som presenterte en gjennomgang på rundt 40 lysbilder om klima, energi og økonomi. Brunstad hevder at FNs klimapanel (IPCC) bygger på modeller som ikke tåler vitenskapelig etterprøving, og at global gjennomsnittstemperatur, havmålinger og karbonbudsjett er uholdbare. Han trekker fram solaktivitet og kosmisk stråling som alternativ forklaring, og hevder at klimapolitikk og karbonavgifter overfører "
  },
  {
-  "guid": "3561537d-c4e4-4f0c-9314-693ec5f9a557",
-  "tittel": "24.11.26: Kommunemøte, Rovdas-planer, lavvo og kulturvisjon for Nordreisa [2026-11-24_2101]",
-  "kategori": "PALT",
-  "samling": "PALT",
-  "sek": 7822,
-  "dato": "2026-12-16",
-  "status": 4
- },
- {
   "guid": "976327c7-328c-4e1d-8d0d-fa22f761dd22",
   "tittel": "16.10.24: HEALY-møtet [2024-10-16_2100]",
   "kategori": "Healy",
@@ -2930,15 +2912,6 @@
   "kategori": "CLC",
   "samling": "CLC",
   "sek": 7549,
-  "dato": "2026-12-16",
-  "status": 4
- },
- {
-  "guid": "caef2cb3-2ffe-4179-a8ac-f7a3325f390c",
-  "tittel": "13.10.24: møteopptak [2024-10-13_0246]",
-  "kategori": "Fellesskap",
-  "samling": "Andre møter",
-  "sek": 10730,
   "dato": "2026-12-16",
   "status": 4
  },
@@ -3002,15 +2975,6 @@
   "kategori": "PALT",
   "samling": "PALT",
   "sek": 6374,
-  "dato": "2026-12-16",
-  "status": 4
- },
- {
-  "guid": "f3a2bc93-a24d-4d92-b550-caeee833ae32",
-  "tittel": "13.4.24: møteopptak [2024-04-13_1147]",
-  "kategori": "Fellesskap",
-  "samling": "Andre møter",
-  "sek": 7505,
   "dato": "2026-12-16",
   "status": 4
  },
@@ -3131,12 +3095,14 @@
  },
  {
   "guid": "a030550e-340a-49a8-89b8-f995a2f33145",
-  "tittel": "Gass, ikke vind (julebord 15.12, versjon 3)",
+  "tittel": "Gass, ikke vind",
   "kategori": "Energi",
   "samling": "",
   "sek": 92,
   "dato": "2026-12-07",
-  "status": 4
+  "status": 4,
+  "type": "film",
+  "beskrivelse": "Kort film laget til julebordet 15. desember 2026."
  },
  {
   "guid": "4cb34692-77ce-4a96-b8f8-fd0f0ab3fc67",
@@ -3309,121 +3275,100 @@
   "beskrivelse": "CLC-møtet 15. september 2025, dagen etter stortingsvalget, hadde Morten Gustavson som hovedgjest. Han ga sin oppdatering om verdensbildet, blant annet saken rundt Charlie Kirk, uroen i Frankrike, demonstrasjonene i London og hva han mener venter Europa økonomisk. Før dette gikk Hege Tanita Slettum gjennom internasjonale regler for frister ved valgklager, og tok opp planer om en egen oppdatering om PAWS (patogen access and benefit sharing).\n\nEtter innlegget fulgte en lang diskusjon. Deltakere tok"
  },
  {
-  "guid": "29031895-14f1-4938-ad9e-99273c7c7f9e",
-  "tittel": "PALT Gass ikke vind - Nordreisa 2026 (v2, mellomtempo)",
-  "kategori": "PALT",
-  "samling": "",
-  "sek": 120,
-  "dato": "2026-12-07",
-  "status": 4
- },
- {
-  "guid": "8bfc1bd8-6c7f-4fc4-8878-332d3457a632",
-  "tittel": "Energi2050 til julebord-innbydelse 2026",
-  "kategori": "Energi",
-  "samling": "",
-  "sek": 413,
-  "dato": "2026-12-07",
-  "status": 4
- },
- {
-  "guid": "bbf2cb9f-7920-4ace-b954-947a298826a3",
-  "tittel": "PALT Gass ikke vind - Nordreisa 2026",
-  "kategori": "PALT",
-  "samling": "",
-  "sek": 137,
-  "dato": "2026-12-07",
-  "status": 4
- },
- {
   "guid": "48ba168e-a4ca-4556-8674-a164dd539114",
-  "tittel": "Energi2050-forum 1.12.2026 - hele forumet (nye overganger)",
-  "kategori": "PALT",
+  "tittel": "1.12.26: Energi2050-forum",
+  "kategori": "Energi",
   "samling": "PALT",
   "sek": 13959,
   "dato": "2026-12-02",
-  "status": 4
+  "status": 4,
+  "gruppe": "energi2050",
+  "type": "film"
  },
  {
   "guid": "c2e8d212-519c-4202-9484-083085864a56",
-  "tittel": "Energi2050-forum 1.12.2026 - vindkraftdebatten (nye overganger)",
-  "kategori": "PALT",
+  "tittel": "1.12.26: Energi2050-forum, debatten om vindkraft",
+  "kategori": "Energi",
   "samling": "PALT",
   "sek": 179,
   "dato": "2026-12-02",
-  "status": 4
+  "status": 4,
+  "type": "film"
  },
  {
   "guid": "e9324906-62ae-4a70-b075-b42f74a226f2",
-  "tittel": "Energi2050-forum 1.12.2026 - kortversjon (nye overganger)",
-  "kategori": "PALT",
+  "tittel": "Kortversjon: 1.12.26: Energi2050-forum",
+  "kategori": "Energi",
   "samling": "PALT",
   "sek": 413,
   "dato": "2026-12-02",
-  "status": 4
+  "status": 4,
+  "gruppe": "energi2050",
+  "rolle": "kort",
+  "type": "film"
  },
  {
   "guid": "156d4ff9-7e21-4fbd-ab38-3409d869d558",
-  "tittel": "Lavvo: Sapmi Mat- og Kulturarena (24.11.2026)",
-  "kategori": "Fellesskap",
+  "tittel": "Lavvo: Sápmi mat- og kulturarena",
+  "kategori": "PALT",
   "samling": "PALT demo",
   "sek": 288,
   "dato": "2026-11-30",
-  "status": 4
+  "status": 4,
+  "type": "film"
  },
  {
   "guid": "0e3ab6c1-a308-4565-bf01-9a767b050a3e",
-  "tittel": "PALT P12: Ny_vei_inn_og_ut_film_NO_2026-11-01_v3",
+  "tittel": "Ny vei inn og ut",
   "kategori": "PALT",
   "samling": "PALT demo",
   "sek": 249,
   "dato": "2026-11-28",
-  "status": 4
+  "status": 4,
+  "type": "film",
+  "gruppe": "ny-vei"
  },
  {
   "guid": "95082505-7fc6-494d-b14e-4584574f5b87",
-  "tittel": "PALT P12: Ny_vei_inn_og_ut_KORT_film_NO_2026-11-01",
+  "tittel": "Kortversjon: Ny vei inn og ut",
   "kategori": "PALT",
   "samling": "PALT demo",
   "sek": 90,
   "dato": "2026-11-28",
-  "status": 4
+  "status": 4,
+  "type": "film",
+  "gruppe": "ny-vei",
+  "rolle": "kort"
  },
  {
   "guid": "90c998a5-23ef-42ad-8ca3-8ff1b3b3fa5c",
-  "tittel": "PALT P10: byggetrinn 1 kvænnes video",
+  "tittel": "Kvænnes, byggetrinn 1",
   "kategori": "PALT",
   "samling": "PALT demo",
   "sek": 10,
   "dato": "2026-11-28",
-  "status": 4
+  "status": 4,
+  "type": "film"
  },
  {
   "guid": "af4c332c-2b6f-4aed-987b-46c9c33397aa",
-  "tittel": "PALT P05: Rovdas_video-8-smahjem_2026-11-23",
+  "tittel": "Rovdas: åtte småhjem",
   "kategori": "PALT",
   "samling": "PALT demo",
   "sek": 165,
   "dato": "2026-11-28",
-  "status": 4
- },
- {
-  "guid": "45add351-96ec-424a-bffe-0b684a8c3900",
-  "tittel": "PALT P01: SFC_dronevideo-stemme-9x16_2026-11-26",
-  "kategori": "PALT",
-  "samling": "PALT demo",
-  "sek": 35,
-  "dato": "2026-11-28",
-  "status": 4
+  "status": 4,
+  "type": "film"
  },
  {
   "guid": "55c28eed-7a7e-4780-b457-ffa256545db0",
-  "tittel": "PALT P01: SFC_dronevideo-stemme-16x9_2026-11-26",
+  "tittel": "Sandnes Fjord Camping fra lufta",
   "kategori": "PALT",
   "samling": "PALT demo",
   "sek": 35,
   "dato": "2026-11-28",
-  "status": 4
+  "status": 4,
+  "type": "film"
  },
  {
   "guid": "473f3c7b-85c7-4c94-8cf3-c0315e94c8af",
@@ -3432,7 +3377,9 @@
   "samling": "PALT",
   "sek": 190,
   "dato": "2026-11-21",
-  "status": 4
+  "status": 4,
+  "gruppe": "roguski",
+  "rolle": "kort"
  },
  {
   "guid": "1ab982f7-44f5-442c-bff1-40a28f15820a",

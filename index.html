@@ -3,423 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Polar Arena Videoarkiv</title>
-<meta name="description" content="Videoarkiv for Polar Arena Land Trust: se kortversjonen forst, og velg selv om du vil se hele opptaket.">
+<title>Polar Arena Videoarkiv: møter, kortversjoner og filmer</title>
+<meta name="description" content="Videoene fra Polar Arena Land Trust. Nyeste møte øverst. Se kortversjonen på tre minutter, og velg selv om du vil se hele opptaket.">
+<meta name="theme-color" content="#0a1220">
+<link rel="preconnect" href="https://vz-86d4d263-22f.b-cdn.net">
 <style>
-:root{--bg:#070b12;--kort:#0f1520;--kant:#1a2435;--gull:#e8b04b;--gull2:#c89530;--tekst:#e4e8ef;--dempet:#8899b0;--ok:#3ddc84;--r:10px;--palt:#4a9eff;--clc:#ff6b6b;--healy:#b87aff;--rett:#ff9f43;--energi:#1dd1a1;--felles:#74b9ff}
+:root{--bg:#080d16;--flate:#101826;--flate2:#172236;--kant:#24324a;--gull:#edb856;--gull2:#ffd07a;--tekst:#eef2f8;--dempet:#a9b8cd;--r:12px;
+--palt:#7cb8ff;--clc:#ff9a8f;--healy:#cfa3ff;--rett:#ffb765;--energi:#4fe0b5;--felles:#b9d3ee}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tekst);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:var(--gull);text-decoration:none}a:hover{text-decoration:underline}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--tekst);font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gull2);outline-offset:2px}
+.w{max-width:1280px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
 
-header{background:linear-gradient(165deg,#0a1220 0%,#111b2e 100%);border-bottom:3px solid var(--gull);padding:28px 20px 24px}
-header .w{max-width:1200px;margin:0 auto}
-header .m{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gull);margin-bottom:4px}
-header h1{font-size:clamp(22px,4vw,32px);color:#fff;font-weight:700;margin-bottom:6px}
-header p{color:var(--dempet);font-size:14px;max-width:600px}
-
-.tall{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
-.tall div{text-align:center;min-width:70px}
-.tall .n{font-size:clamp(22px,3vw,30px);font-weight:700;color:#fff;line-height:1.2}
-.tall .l{font-size:11px;color:var(--dempet);text-transform:uppercase;letter-spacing:.08em}
-
-.bar{max-width:1200px;margin:0 auto;padding:16px 20px 0}
-.sok{margin-bottom:12px}
-.sok input{width:100%;max-width:400px;padding:10px 14px;border-radius:var(--r);border:1px solid var(--kant);background:var(--kort);color:var(--tekst);font-size:15px;outline:none}
-.sok input:focus{border-color:var(--gull)}
+.topp{position:sticky;top:0;z-index:20;background:#0a1220;border-bottom:1px solid var(--kant)}
+.topp .w{display:flex;align-items:center;gap:24px;min-height:68px}
+.navn{color:#fff;text-decoration:none;font-weight:700;font-size:18px;line-height:1.15;white-space:nowrap}
+.navn span{display:block;color:var(--gull);font-size:13px;font-weight:600}
+.sok{flex:1;max-width:560px;margin-left:auto}
+.sok input{width:100%;height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--kant);background:var(--flate);font-size:16px}
 .sok input::placeholder{color:var(--dempet)}
 
-.fil{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.fil button{background:var(--kort);color:var(--dempet);border:1px solid var(--kant);border-radius:20px;padding:6px 14px;font-size:13px;cursor:pointer;transition:.15s}
-.fil button:hover,.fil button.a{background:var(--gull);color:var(--bg);border-color:var(--gull);font-weight:600}
-.fil button .c{font-size:11px;opacity:.7;margin-left:3px}
+.siste{padding:32px 0 36px;background:linear-gradient(180deg,#0e1828,var(--bg))}
+.siste .w{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;align-items:center}
+.siste h1{font-size:clamp(25px,3vw,38px);line-height:1.15;text-wrap:balance;color:#fff;margin:6px 0 12px}
+.siste .naar{color:var(--gull);font-weight:600}
+.siste .besk{color:var(--dempet);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:20px}
 
-main{max-width:1200px;margin:0 auto;padding:0 20px 40px}
+.bilde{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r);overflow:hidden;background:var(--flate2)}
+.bilde img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease-out}
+.bilde:hover img{transform:scale(1.03)}
+.bilde .pil{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(8,13,22,.78);display:grid;place-items:center}
+.bilde .pil::after{content:'';border:10px solid transparent;border-left:17px solid #fff;margin-left:17px}
+.bilde:hover .pil{background:var(--gull)}
+.bilde:hover .pil::after{border-left-color:#0a1220}
+.siste .pil{width:80px;height:80px;background:var(--gull)}
+.siste .pil::after{border-width:15px;border-left:25px solid #0a1220;margin-left:25px}
+.tid{position:absolute;right:8px;bottom:8px;background:rgba(5,8,14,.88);color:#fff;font-size:13px;font-weight:600;padding:2px 7px;border-radius:5px}
+.ny{position:absolute;left:8px;top:8px;background:var(--gull);color:#0a1220;font-size:13px;font-weight:700;padding:2px 9px;border-radius:5px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.knapper{display:flex;flex-wrap:wrap;gap:10px}
+.kn{min-height:44px;padding:9px 18px;border-radius:8px;border:1px solid #47597a;background:transparent;font-weight:600;font-size:15px}
+.kn:hover{border-color:var(--gull2);color:var(--gull2)}
+.kn.hoved{background:var(--gull);border-color:var(--gull);color:#0a1220}
+.kn.hoved:hover{background:var(--gull2);color:#0a1220}
 
-.mote{background:var(--kort);border:1px solid var(--kant);border-radius:var(--r);overflow:hidden;transition:border-color .15s,transform .15s}
-.mote:hover{border-color:var(--gull2);transform:translateY(-2px)}
+.velg{border-top:1px solid var(--kant);padding-top:22px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.brikker{display:flex;flex-wrap:wrap;gap:8px}
+.brikker button{min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--flate2);font-size:15px;font-weight:500}
+.brikker button:hover{background:#22314c}
+.brikker button[aria-pressed=true]{background:#fff;color:#0a1220;font-weight:600}
+.brikker small{opacity:.75;font-size:13px;margin-left:4px}
+.valg{display:flex;gap:10px;align-items:center}
+.valg label{color:var(--dempet);font-size:15px;display:flex;gap:8px;align-items:center}
+.valg select{height:44px;border-radius:8px;border:1px solid var(--kant);background:var(--flate);padding:0 10px}
 
-.mote .thumb{position:relative;width:100%;padding-top:56.25%;background:#0a0f18;overflow:hidden;cursor:pointer}
-.mote .thumb img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
-.mote .thumb .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;background:rgba(232,176,75,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:.2s}
-.mote:hover .play{opacity:1}
-.mote .thumb .play::after{content:'';border:9px solid transparent;border-left:16px solid #fff;margin-left:4px}
-.mote .thumb .dur{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
-.mote .thumb .badge{position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.05em}
-.mote .thumb .badge.palt{background:var(--palt);color:#fff}
-.mote .thumb .badge.clc{background:var(--clc);color:#fff}
-.mote .thumb .badge.healy{background:var(--healy);color:#fff}
-.mote .thumb .badge.rett{background:var(--rett);color:#fff}
-.mote .thumb .badge.energi{background:var(--energi);color:#fff}
-.mote .thumb .badge.felles{background:var(--felles);color:#000}
-.mote .thumb .merke{position:absolute;top:8px;right:8px;font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;background:rgba(0,0,0,.7);color:var(--gull);letter-spacing:.03em}
+main h2{font-size:22px;color:#fff;margin:34px 0 16px}
+.rute{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:30px 20px}
+.kort h3{font-size:16px;line-height:1.35;font-weight:600;margin:12px 0 4px;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:14px;color:var(--dempet)}
+.meta b{font-weight:600}
+.PALT{color:var(--palt)}.CLC{color:var(--clc)}.Healy{color:var(--healy)}.Rettigheter{color:var(--rett)}.Energi{color:var(--energi)}.Fellesskap{color:var(--felles)}
+.kort .hele{margin-top:8px;background:none;border:0;color:var(--gull);font-size:15px;font-weight:600;min-height:36px;text-align:left}
+.kort .hele:hover{text-decoration:underline}
+.mer{display:block;margin:38px auto 0}
+.tom{padding:60px 0;text-align:center;color:var(--dempet)}
 
-.mote .info{padding:14px 16px}
-.mote .info h3{font-size:15px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mote .info .dato{font-size:12px;color:var(--dempet);margin-bottom:6px}
-.mote .info .besk{font-size:12px;color:var(--dempet);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px}
-.mote .info .besk.open{-webkit-line-clamp:unset;display:block}
-.mote .info .lesmer{font-size:11px;color:var(--gull);cursor:pointer;border:none;background:none;padding:0;margin-bottom:4px}
+dialog{width:min(1040px,100vw);max-width:100vw;max-height:100dvh;margin:auto;border:0;border-radius:var(--r);background:var(--flate);color:var(--tekst);overflow-y:auto}
+dialog::backdrop{background:rgba(3,6,11,.88)}
+.ramme{aspect-ratio:16/9;max-height:72dvh;width:100%;background:#000}
+.ramme iframe{width:100%;height:100%;border:0;display:block}
+.om{padding:20px 24px 26px}
+.om h2{font-size:22px;line-height:1.25;color:#fff;margin:2px 0 14px}
+.om p{white-space:pre-line;color:#cfd9e8;max-width:72ch;margin-top:18px}
+footer{border-top:1px solid var(--kant);margin-top:56px;padding:26px 0 44px;color:var(--dempet);font-size:14px}
 
-.mote .knapper{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 14px}
-.mote .knapper button{font-size:12px;padding:7px 14px;border-radius:6px;cursor:pointer;transition:.15s;font-weight:500}
-.mote .knapper .spill-kort{background:var(--gull);color:var(--bg);border:none}
-.mote .knapper .spill-kort:hover{background:var(--gull2)}
-.mote .knapper .spill-hel{background:transparent;color:var(--tekst);border:1px solid var(--kant)}
-.mote .knapper .spill-hel:hover{border-color:var(--gull);color:var(--gull)}
-
-.tom{text-align:center;padding:60px 20px;color:var(--dempet);font-size:16px;display:none}
-.teller{font-size:13px;color:var(--dempet);margin:16px 0 0;text-align:right}
-
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);z-index:1000;align-items:center;justify-content:center;padding:20px}
-.modal.vis{display:flex}
-.modal .inn{width:100%;max-width:900px;position:relative}
-.modal .inn .lukk{position:absolute;top:-40px;right:0;color:#fff;font-size:28px;cursor:pointer;background:none;border:none;padding:4px 10px;z-index:10}
-.modal .inn .lukk:hover{color:var(--gull)}
-.modal .spiller{width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
-.modal .spiller iframe{width:100%;height:100%;border:none}
-.modal .tittel{color:#fff;font-size:16px;margin-top:12px;text-align:center}
-.modal .bytt{text-align:center;margin-top:8px}
-.modal .bytt button{font-size:13px;padding:6px 16px;border-radius:6px;cursor:pointer;background:transparent;color:var(--gull);border:1px solid var(--gull);transition:.15s}
-.modal .bytt button:hover{background:var(--gull);color:var(--bg)}
-
-footer{font-size:12px;color:var(--dempet);padding:24px 20px 40px;border-top:1px solid var(--kant);margin-top:20px;max-width:1200px;margin-left:auto;margin-right:auto}
-
-@media(max-width:600px){
-.grid{grid-template-columns:1fr;gap:14px}
-.mote .info{padding:10px 12px}
-.mote .info h3{font-size:14px}
-.mote .knapper{padding:0 12px 12px}
-header{padding:20px 14px 18px}
-.bar{padding:12px 14px 0}
-.tall{gap:14px}
+@media(max-width:860px){
+.siste{padding:0 0 26px}
+.siste .w{grid-template-columns:1fr;gap:16px;padding:0}
+.siste .bilde{border-radius:0}
+.siste .tekst{padding:0 16px}
+.siste .besk{-webkit-line-clamp:3}
+.w{padding:0 16px}
+.topp .w{gap:14px;min-height:60px}
+.navn{font-size:16px}
+.brikker{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:3px 16px;scrollbar-width:none;max-width:100vw}
+.brikker button{white-space:nowrap;flex:none}
+.rute{grid-template-columns:1fr;gap:28px}
+.siste .knapper .kn{flex:1 1 auto}
+dialog{margin:0 auto;border-radius:0}
+.om{padding:16px}
 }
-@media(min-width:601px) and (max-width:900px){
-.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header><div class="w">
-<div class="m">Polar Arena Land Trust</div>
-<h1>Videoarkiv</h1>
-<p>Se kortversjonen først. De nyeste møtene ligger øverst. Blir du interessert, kan du se hele opptaket med ett klikk.</p>
-<div class="tall" id="tall"></div>
+<header class="topp"><div class="w">
+<a class="navn" href="./">Polar Arena<span>Videoarkiv</span></a>
+<div class="sok"><input type="search" id="sok" placeholder="Søk i møtene" aria-label="Søk i møtene" autocomplete="off"></div>
 </div></header>
 
-<div class="bar">
-<div class="sok"><input type="search" id="sok" placeholder="Søk i møtene ..." aria-label="Søk i videoer"></div>
-<div class="fil" id="fil" role="group" aria-label="Kategori"></div>
-</div>
+<section class="siste" id="siste" aria-label="Siste møte" hidden></section>
 
-<main>
-<div class="grid" id="grid"></div>
-<div class="tom" id="tom">Ingen treff. Prøv et annet søkeord.</div>
-<div class="teller" id="teller"></div>
+<main class="w">
+<div class="velg">
+<div class="brikker" id="brikker" role="group" aria-label="Velg tema"></div>
+<div class="valg"><label>År <select id="aar"><option value="">Alle</option></select></label></div>
+</div>
+<div id="liste"></div>
+<p class="tom" id="tom" hidden>Ingen treff. Prøv et annet ord, eller velg «Alle».</p>
+<button class="kn mer" id="mer" hidden>Vis flere</button>
+<noscript><p class="tom">Siden trenger JavaScript for å vise videoene.</p></noscript>
 </main>
 
-<div class="modal" id="modal" role="dialog" aria-label="Videospiller">
-<div class="inn">
-<button class="lukk" id="lukk" aria-label="Lukk">&times;</button>
-<div class="spiller" id="spiller"></div>
-<div class="tittel" id="mtittel"></div>
-<div class="bytt" id="bytt"></div>
-</div>
-</div>
+<footer><div class="w">Polar Arena Land Trust, Nordreisa. <span id="oppdatert"></span><br>Påstander i opptakene står for den som taler.</div></footer>
 
-<footer>
-Sist oppdatert 1. januar 2027. Polar Arena Land Trust, Nordreisa.
-</footer>
+<dialog id="boks" aria-labelledby="btittel">
+<div class="ramme" id="ramme"></div>
+<div class="om">
+<div class="meta" id="bmeta"></div>
+<h2 id="btittel"></h2>
+<div class="knapper"><button class="kn hoved" id="bytt"></button><button class="kn" id="del">Kopier lenke</button><button class="kn" id="lukk">Lukk</button></div>
+<p id="bbesk"></p>
+</div>
+</dialog>
 
 <script>
 (function(){
-var CDN='vz-86d4d263-22f.b-cdn.net';
-var LIB='814736';
-var grid=document.getElementById('grid');
-var sokEl=document.getElementById('sok');
-var filEl=document.getElementById('fil');
-var tomEl=document.getElementById('tom');
-var tellerEl=document.getElementById('teller');
-var tallEl=document.getElementById('tall');
-var modal=document.getElementById('modal');
-var spiller=document.getElementById('spiller');
-var mtittel=document.getElementById('mtittel');
-var byttEl=document.getElementById('bytt');
-var lukk=document.getElementById('lukk');
+'use strict';
+var CDN='https://vz-86d4d263-22f.b-cdn.net/',SPILLER='https://iframe.mediadelivery.net/embed/814736/';
+var PER_SIDE=24,NY_DAGER=14;
+var MND=['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
+var $=function(id){return document.getElementById(id)};
+var alle=[],tema='Alle',vist=PER_SIDE,naa=null;
+var idag=new Date();
+var idagIso=idag.getFullYear()+'-'+to(idag.getMonth()+1)+'-'+to(idag.getDate());
 
-var moter=[];
-var aktivKat='alle';
+function to(n){return('0'+n).slice(-2)}
+function el(navn,kl,tekst){var e=document.createElement(navn);if(kl)e.className=kl;if(tekst)e.textContent=tekst;return e}
+function varighet(s){var t=Math.floor(s/3600),m=Math.round((s%3600)/60);if(m===60){t++;m=0}
+return t?t+' t '+(m?m+' min':''):s<60?s+' sek':m+' min'}
+function norskDato(d){var p=d.split('-');return +p[2]+'. '+MND[p[1]-1]+' '+p[0]}
 
-var katNavn={
-'PALT':'PALT','CLC':'CLC','Healy':'Healy','Rettigheter':'Rettigheter',
-'Energi':'Energi','Fellesskap':'Fellesskap'
-};
-var katKlasse={
-'PALT':'palt','CLC':'clc','Healy':'healy','Rettigheter':'rett',
-'Energi':'energi','Fellesskap':'felles'
-};
-
-function sek2tid(s){
-if(!s)return'';
-var h=Math.floor(s/3600);
-var m=Math.floor((s%3600)/60);
-if(h>0)return h+'t '+m+'m';
-if(m>0)return m+' min';
-return Math.floor(s)+' sek';
-}
-
-function erTeaser(v){
-return v.kategori==='Teaser'||(v.tittel||'').toLowerCase().indexOf('teaser')===0;
-}
-
-function normaliser(t){
-return(t||'').replace(/^teaser:\s*/i,'').replace(/\s*\[\d{4}-\d{2}-\d{2}\]\s*$/,'').trim().toLowerCase();
-}
-
-function renTittel(t){
-return(t||'').replace(/^Teaser:\s*/i,'').replace(/\s*\[\d{4}-\d{2}-\d{2}\]\s*$/,'').trim();
-}
-
-// Møtedatoen står i tittelen (f.eks. 16.6.26). Feltet "dato" er opplastingsdagen
-// og brukes bare når tittelen mangler dato.
+// Møtedatoen står i tittelen. Feltet "dato" er opplastingsdagen, og brukes bare når tittelen mangler dato.
 function moteDato(v){
-var t=v.tittel||'';
-var idag=new Date().toISOString().slice(0,10);
-var m=t.match(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})(?!\d)/);
-if(m){
-var iso=(m[3].length===2?'20'+m[3]:m[3])+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);
-if(+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31&&iso<=idag)return iso;
-}
-m=t.match(/\[(\d{4}-\d{2}-\d{2})\]/);
-if(m&&m[1]<=idag)return m[1];
-return v.dato||'';
-}
+var m=v.tittel.match(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})(?!\d)/);
+if(m){var d=(m[3].length===2?'20'+m[3]:m[3])+'-'+to(m[2])+'-'+to(m[1]);
+if(+m[2]>0&&+m[2]<13&&+m[1]>0&&+m[1]<32&&d<=idagIso)return d}
+m=v.tittel.match(/\[(\d{4}-\d{2}-\d{2})/);
+return m&&m[1]<=idagIso?m[1]:v.dato}
+function rot(t){return t.replace(/^(teaser|kortversjon):\s*/i,'').replace(/\s*\[\d{4}-\d{2}-\d{2}[^\]]*\]\s*$/,'').trim()}
+function penTittel(t){t=rot(t).replace(/^\d{1,2}\.\d{1,2}\.\d{2,4}\s*(CLC|PALT|HEALY)?\s*[:\-]?\s*/,'');
+return t.charAt(0).toUpperCase()+t.slice(1)}
+function erKort(v){return v.rolle==='kort'||/^teaser/i.test(v.tittel)}
 
-function nyesteForst(a,b){
-if(a.dato!==b.dato)return a.dato<b.dato?1:-1;
-return a.tittel.localeCompare(b.tittel,'nb',{numeric:true});
-}
-
-function visDato(d){
-if(!d)return'';
-var deler=d.split('-');
-if(deler.length===3)return deler[2]+'.'+deler[1]+'.'+deler[0];
-return d;
-}
-
-function grupper(videoer){
-var kart={};
-var rekkef=[];
+function samle(videoer){
+var kart={},ut=[];
 videoer.forEach(function(v){
-var nok=normaliser(v.tittel);
-if(!kart[nok]){
-kart[nok]={teaser:null,hel:null,tittel:'',kategori:'',dato:'',beskrivelse:''};
-rekkef.push(nok);
-}
-var g=kart[nok];
-if(erTeaser(v)){
-g.teaser=v;
-}else{
-g.hel=v;
-}
-if(v.beskrivelse&&!g.beskrivelse)g.beskrivelse=v.beskrivelse;
-});
-var resultat=[];
-rekkef.forEach(function(nok){
-var g=kart[nok];
-var hoved=g.teaser||g.hel;
-g.tittel=renTittel(hoved.tittel);
-g.kategori=g.hel?g.hel.kategori:(g.teaser.kategori==='Teaser'?'CLC':g.teaser.kategori);
-g.dato=moteDato(hoved);
-resultat.push(g);
-});
-resultat.sort(nyesteForst);
-return resultat;
-}
+var n=v.gruppe||rot(v.tittel).toLowerCase(),g=kart[n];
+if(!g){g=kart[n]={film:v.type==='film'};ut.push(g)}
+g[erKort(v)?'kort':'hel']=v;
+if(v.beskrivelse&&!g.besk)g.besk=v.beskrivelse});
+ut.forEach(function(g){
+var h=g.hel||g.kort;
+g.tittel=penTittel(h.tittel);g.dato=moteDato(h);
+g.tema=h.kategori==='Teaser'?'CLC':h.kategori;
+g.forst=g.kort||g.hel;
+g.ny=!g.film&&(idag-new Date(g.dato+'T12:00'))/864e5<=NY_DAGER;
+g.sok=(g.tittel+' '+g.tema+' '+norskDato(g.dato)+' '+h.tittel+' '+(g.besk||'')).toLowerCase()});
+return ut.sort(function(a,b){return a.dato===b.dato?a.tittel.localeCompare(b.tittel,'nb',{numeric:true}):a.dato<b.dato?1:-1})}
 
-function byggKort(g){
-var el=document.createElement('div');
-el.className='mote';
-el.setAttribute('data-kat',g.kategori);
+function bilde(g,tung){
+var b=el('button','bilde');b.type='button';b.setAttribute('aria-label','Spill av: '+g.tittel);
+var i=el('img');i.alt='';i.width=640;i.height=360;if(!tung)i.loading='lazy';i.decoding='async';
+i.src=CDN+g.forst.guid+'/thumbnail.jpg';i.onerror=function(){i.style.visibility='hidden'};
+b.append(i,el('span','pil'),el('span','tid',varighet(g.forst.sek)));
+if(g.ny)b.append(el('span','ny','Ny'));
+b.onclick=function(){aapne(g,g.forst)};return b}
 
-var thumbVideo=g.teaser||g.hel;
-var thumbUrl='https://'+CDN+'/'+thumbVideo.guid+'/thumbnail.jpg';
-var badge=katKlasse[g.kategori]||'felles';
-var katLabel=katNavn[g.kategori]||g.kategori;
+function meta(g){var m=el('div','meta');m.append(el('b',g.tema,g.film?'Film':g.tema),' · '+norskDato(g.dato));return m}
 
-var merke='';
-if(g.teaser&&g.hel){
-merke='<span class="merke">Kortversjon '+sek2tid(g.teaser.sek)+'</span>';
-}else if(g.teaser&&!g.hel){
-merke='<span class="merke">Kortklipp '+sek2tid(g.teaser.sek)+'</span>';
-}else{
-merke='<span class="merke">Opptak '+sek2tid(g.hel.sek)+'</span>';
-}
+function kort(g){
+var k=el('article','kort');k.append(bilde(g),el('h3','',g.tittel),meta(g));
+if(g.kort&&g.hel){var h=el('button','hele','Se hele opptaket ('+varighet(g.hel.sek).trim()+')');h.type='button';
+h.onclick=function(){aapne(g,g.hel)};k.append(h)}
+return k}
 
-var html=
-'<div class="thumb">'+
-'<img loading="lazy" src="'+thumbUrl+'" alt="'+g.tittel.replace(/"/g,'&quot;')+'">'+
-'<div class="play"></div>'+
-'<span class="badge '+badge+'">'+katLabel+'</span>'+
-merke+
-'</div>'+
-'<div class="info">'+
-'<h3>'+g.tittel.replace(/</g,'&lt;')+'</h3>'+
-'<div class="dato">'+visDato(g.dato)+'</div>'+
-(g.beskrivelse?'<div class="besk">'+g.beskrivelse.replace(/</g,'&lt;').replace(/\n/g,' ')+'</div>':'')+
-'</div>'+
-'<div class="knapper">';
+function visSiste(){
+var g=alle.find(function(x){return !x.film});if(!g)return;
+var w=el('div','w'),t=el('div','tekst'),kn=el('div','knapper');
+t.append(el('div','naar','Siste møte, '+norskDato(g.dato)),el('h1','',g.tittel));
+if(g.besk)t.append(el('p','besk',g.besk));
+if(g.kort){var a=el('button','kn hoved','Se kortversjonen ('+varighet(g.kort.sek)+')');a.onclick=function(){aapne(g,g.kort)};kn.append(a)}
+if(g.hel){var b=el('button','kn'+(g.kort?'':' hoved'),'Se hele opptaket ('+varighet(g.hel.sek).trim()+')');b.onclick=function(){aapne(g,g.hel)};kn.append(b)}
+t.append(kn);w.append(bilde(g,true),t);$('siste').append(w)}
 
-if(g.teaser){
-html+='<button class="spill-kort">&#9654; Se kortversjon</button>';
-}
-if(g.hel){
-html+='<button class="spill-hel">Se hele opptaket ('+sek2tid(g.hel.sek)+')</button>';
-}
-html+='</div>';
-el.innerHTML=html;
+function treff(){
+var ord=$('sok').value.toLowerCase().trim().split(/\s+/),aar=$('aar').value;
+return alle.filter(function(g){
+return(tema==='Alle'?!g.film||ord[0]:tema==='Filmer'?g.film:!g.film&&g.tema===tema)&&(!aar||g.dato.slice(0,4)===aar)&&
+ord.every(function(o){return g.sok.indexOf(o)>-1})})}
 
-var thumbDiv=el.querySelector('.thumb');
-thumbDiv.addEventListener('click',function(){
-if(g.teaser) spill(g.teaser.guid,g.tittel,g);
-else if(g.hel) spill(g.hel.guid,g.tittel,g);
-});
+function tegn(){
+var forside=!($('sok').value.trim()||tema!=='Alle'||$('aar').value);
+var t=treff();if(forside)t=t.slice(1); // siste møte står alt øverst
+var liste=$('liste'),aar='',rute=null;
+liste.textContent='';
+t.slice(0,vist).forEach(function(g){
+var a=g.dato.slice(0,4);
+if(a!==aar){aar=a;liste.append(el('h2','',a));rute=el('div','rute');liste.append(rute)}
+rute.append(kort(g))});
+$('tom').hidden=t.length>0;
+$('mer').hidden=t.length<=vist;
+$('siste').hidden=!forside}
 
-var kortBtn=el.querySelector('.spill-kort');
-if(kortBtn){
-kortBtn.addEventListener('click',function(e){
-e.stopPropagation();
-spill(g.teaser.guid,g.tittel,g);
-});
-}
-var helBtn=el.querySelector('.spill-hel');
-if(helBtn){
-helBtn.addEventListener('click',function(e){
-e.stopPropagation();
-spill(g.hel.guid,g.tittel,g);
-});
-}
+function byggValg(){
+var teller={},aar={};
+alle.forEach(function(g){var k=g.film?'Filmer':g.tema;teller[k]=(teller[k]||0)+1;aar[g.dato.slice(0,4)]=1});
+['Alle','PALT','CLC','Energi','Rettigheter','Healy','Fellesskap','Filmer'].forEach(function(n){
+var ant=n==='Alle'?alle.length-(teller.Filmer||0):teller[n];if(!ant)return;
+var b=el('button','',n==='Alle'?'Alle møter':n);b.type='button';b.append(el('small','',String(ant)));
+b.setAttribute('aria-pressed',n===tema);
+b.onclick=function(){tema=n;vist=PER_SIDE;[].forEach.call($('brikker').children,function(x){x.setAttribute('aria-pressed',x===b)});tegn()};
+$('brikker').append(b)});
+Object.keys(aar).sort().reverse().forEach(function(a){$('aar').append(new Option(a,a))})}
 
-el._data=g;
-return el;
-}
+function aapne(g,v,stille){
+naa=g;
+var f=el('iframe');f.src=SPILLER+v.guid+'?autoplay='+(stille?'false':'true');f.allow='autoplay;fullscreen;picture-in-picture';f.allowFullscreen=true;f.title=g.tittel;
+$('ramme').replaceChildren(f);
+$('btittel').textContent=g.tittel;$('bmeta').replaceChildren.apply($('bmeta'),meta(g).childNodes);
+$('bbesk').textContent=g.besk||'';$('bbesk').hidden=!g.besk;
+var annen=g.kort&&g.hel?(v===g.kort?g.hel:g.kort):null;
+$('bytt').hidden=!annen;
+if(annen){$('bytt').textContent=annen===g.hel?'Se hele opptaket ('+varighet(g.hel.sek).trim()+')':'Se kortversjonen ('+varighet(g.kort.sek)+')';
+$('bytt').onclick=function(){aapne(g,annen)}}
+$('del').textContent='Kopier lenke';
+history.replaceState(null,'','#v='+v.guid.slice(0,8));
+if(!$('boks').open)$('boks').showModal();
+$('boks').scrollTop=0;document.body.style.overflow='hidden'}
 
-function spill(guid,tittel,g){
-var src='https://iframe.mediadelivery.net/embed/'+LIB+'/'+guid+'?autoplay=true';
-spiller.innerHTML='<iframe src="'+src+'" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>';
-mtittel.textContent=tittel;
+$('boks').addEventListener('close',function(){$('ramme').textContent='';document.body.style.overflow='';history.replaceState(null,'',location.pathname)});
+$('boks').addEventListener('click',function(e){if(e.target===this)this.close()});
+$('lukk').onclick=function(){$('boks').close()};
+$('del').onclick=function(){var b=this;navigator.clipboard.writeText(location.href).then(function(){b.textContent='Lenken er kopiert'},function(){b.textContent='Kopier fra adressefeltet'})};
+$('sok').oninput=$('aar').onchange=function(){vist=PER_SIDE;tegn()};
+$('mer').onclick=function(){vist+=PER_SIDE;tegn()};
 
-byttEl.innerHTML='';
-if(g&&g.teaser&&g.hel){
-var erKort=(guid===g.teaser.guid);
-var btn=document.createElement('button');
-if(erKort){
-btn.textContent='Se hele opptaket ('+sek2tid(g.hel.sek)+')';
-btn.addEventListener('click',function(){spill(g.hel.guid,tittel,g);});
-}else{
-btn.textContent='Se kortversjonen ('+sek2tid(g.teaser.sek)+')';
-btn.addEventListener('click',function(){spill(g.teaser.guid,tittel,g);});
-}
-byttEl.appendChild(btn);
-}
-modal.classList.add('vis');
-document.body.style.overflow='hidden';
-}
+function fraLenke(){
+var m=location.hash.match(/^#v=([0-9a-f]{8})$/);if(!m)return;
+alle.some(function(g){return[g.kort,g.hel].some(function(v){if(v&&v.guid.indexOf(m[1])===0){aapne(g,v,true);return true}})})}
+addEventListener('hashchange',fraLenke);
 
-function lukkModal(){
-spiller.innerHTML='';
-byttEl.innerHTML='';
-modal.classList.remove('vis');
-document.body.style.overflow='';
-}
-
-lukk.addEventListener('click',lukkModal);
-modal.addEventListener('click',function(e){
-if(e.target===modal)lukkModal();
-});
-document.addEventListener('keydown',function(e){
-if(e.key==='Escape')lukkModal();
-});
-
-function oppdater(){
-var q=sokEl.value.toLowerCase().trim();
-var kort=grid.children;
-var synlige=0;
-for(var i=0;i<kort.length;i++){
-var el=kort[i];
-var g=el._data;
-if(!g)continue;
-var matchKat=aktivKat==='alle'||g.kategori===aktivKat;
-var matchSok=!q||g.tittel.toLowerCase().indexOf(q)!==-1||(g.beskrivelse&&g.beskrivelse.toLowerCase().indexOf(q)!==-1);
-if(matchKat&&matchSok){
-el.style.display='';
-synlige++;
-}else{
-el.style.display='none';
-}
-}
-tomEl.style.display=synlige?'none':'block';
-tellerEl.textContent=synlige+' møte'+(synlige!==1?'r':'');
-}
-
-function byggFilter(){
-var teller={};
-moter.forEach(function(g){
-teller[g.kategori]=(teller[g.kategori]||0)+1;
-});
-var rekkef=['PALT','CLC','Rettigheter','Energi','Healy','Fellesskap'];
-var html='<button class="a" data-k="alle">Alle<span class="c">'+moter.length+'</span></button>';
-rekkef.forEach(function(k){
-if(teller[k]){
-html+='<button data-k="'+k+'">'+(katNavn[k]||k)+'<span class="c">'+teller[k]+'</span></button>';
-}
-});
-filEl.innerHTML=html;
-filEl.querySelectorAll('button').forEach(function(btn){
-btn.addEventListener('click',function(){
-filEl.querySelectorAll('button').forEach(function(b){b.classList.remove('a')});
-btn.classList.add('a');
-aktivKat=btn.getAttribute('data-k');
-oppdater();
-});
-});
-}
-
-function byggTall(){
-var medKort=0,medHel=0,medBegge=0;
-moter.forEach(function(g){
-if(g.teaser&&g.hel)medBegge++;
-else if(g.teaser)medKort++;
-else medHel++;
-});
-tallEl.innerHTML=
-'<div><div class="n">'+moter.length+'</div><div class="l">møter</div></div>'+
-'<div><div class="n">'+medBegge+'</div><div class="l">med kortversjon</div></div>'+
-'<div><div class="n">'+(medBegge+medKort)+'</div><div class="l">kortklipp</div></div>'+
-'<div><div class="n">'+(medBegge+medHel)+'</div><div class="l">hele opptak</div></div>';
-}
-
-sokEl.addEventListener('input',oppdater);
-
-fetch('videos.json')
-.then(function(r){return r.json()})
-.then(function(data){
-moter=grupper(data);
-byggFilter();
-byggTall();
-var frag=document.createDocumentFragment();
-moter.forEach(function(g){
-frag.appendChild(byggKort(g));
-});
-grid.appendChild(frag);
-oppdater();
-})
-.catch(function(e){
-grid.innerHTML='<p style="color:var(--dempet);padding:40px">Kunne ikke laste videoer. Prøv å laste siden på nytt.</p>';
-});
-
+fetch('videos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+alle=samle(d);visSiste();byggValg();tegn();
+$('oppdatert').textContent='Siste opplasting: '+norskDato(d.reduce(function(a,v){return v.dato>a?v.dato:a},''))+'.';
+fraLenke()
+}).catch(function(){$('tom').textContent='Kunne ikke hente videoene. Prøv å laste siden på nytt.';$('tom').hidden=false});
 })();
 </script>
 </body>
