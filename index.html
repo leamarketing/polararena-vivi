@@ -105,18 +105,18 @@ header{padding:20px 14px 18px}
 <header><div class="w">
 <div class="m">Polar Arena Land Trust</div>
 <h1>Videoarkiv</h1>
-<p>Se kortversjonen forst. Blir du interessert, kan du se hele opptaket med ett klikk.</p>
+<p>Se kortversjonen først. De nyeste møtene ligger øverst. Blir du interessert, kan du se hele opptaket med ett klikk.</p>
 <div class="tall" id="tall"></div>
 </div></header>
 
 <div class="bar">
-<div class="sok"><input type="search" id="sok" placeholder="Sok i tittel ..." aria-label="Sok i videoer"></div>
+<div class="sok"><input type="search" id="sok" placeholder="Søk i møtene ..." aria-label="Søk i videoer"></div>
 <div class="fil" id="fil" role="group" aria-label="Kategori"></div>
 </div>
 
 <main>
 <div class="grid" id="grid"></div>
-<div class="tom" id="tom">Ingen treff. Prov et annet sokeord.</div>
+<div class="tom" id="tom">Ingen treff. Prøv et annet søkeord.</div>
 <div class="teller" id="teller"></div>
 </main>
 
@@ -130,7 +130,7 @@ header{padding:20px 14px 18px}
 </div>
 
 <footer>
-Sist oppdatert 31. desember 2026. Polar Arena Land Trust, Nordreisa.
+Sist oppdatert 1. januar 2027. Polar Arena Land Trust, Nordreisa.
 </footer>
 
 <script>
@@ -182,8 +182,27 @@ function renTittel(t){
 return(t||'').replace(/^Teaser:\s*/i,'').replace(/\s*\[\d{4}-\d{2}-\d{2}\]\s*$/,'').trim();
 }
 
-function hentDato(v){
-var d=v.dato||'';
+// Møtedatoen står i tittelen (f.eks. 16.6.26). Feltet "dato" er opplastingsdagen
+// og brukes bare når tittelen mangler dato.
+function moteDato(v){
+var t=v.tittel||'';
+var idag=new Date().toISOString().slice(0,10);
+var m=t.match(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})(?!\d)/);
+if(m){
+var iso=(m[3].length===2?'20'+m[3]:m[3])+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);
+if(+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31&&iso<=idag)return iso;
+}
+m=t.match(/\[(\d{4}-\d{2}-\d{2})\]/);
+if(m&&m[1]<=idag)return m[1];
+return v.dato||'';
+}
+
+function nyesteForst(a,b){
+if(a.dato!==b.dato)return a.dato<b.dato?1:-1;
+return a.tittel.localeCompare(b.tittel,'nb',{numeric:true});
+}
+
+function visDato(d){
 if(!d)return'';
 var deler=d.split('-');
 if(deler.length===3)return deler[2]+'.'+deler[1]+'.'+deler[0];
@@ -213,9 +232,10 @@ var g=kart[nok];
 var hoved=g.teaser||g.hel;
 g.tittel=renTittel(hoved.tittel);
 g.kategori=g.hel?g.hel.kategori:(g.teaser.kategori==='Teaser'?'CLC':g.teaser.kategori);
-g.dato=hoved.dato;
+g.dato=moteDato(hoved);
 resultat.push(g);
 });
+resultat.sort(nyesteForst);
 return resultat;
 }
 
@@ -247,7 +267,7 @@ merke+
 '</div>'+
 '<div class="info">'+
 '<h3>'+g.tittel.replace(/</g,'&lt;')+'</h3>'+
-'<div class="dato">'+hentDato(thumbVideo)+'</div>'+
+'<div class="dato">'+visDato(g.dato)+'</div>'+
 (g.beskrivelse?'<div class="besk">'+g.beskrivelse.replace(/</g,'&lt;').replace(/\n/g,' ')+'</div>':'')+
 '</div>'+
 '<div class="knapper">';
@@ -341,7 +361,7 @@ el.style.display='none';
 }
 }
 tomEl.style.display=synlige?'none':'block';
-tellerEl.textContent=synlige+' mote'+(synlige!==1?'r':'');
+tellerEl.textContent=synlige+' møte'+(synlige!==1?'r':'');
 }
 
 function byggFilter(){
@@ -375,7 +395,7 @@ else if(g.teaser)medKort++;
 else medHel++;
 });
 tallEl.innerHTML=
-'<div><div class="n">'+moter.length+'</div><div class="l">moter</div></div>'+
+'<div><div class="n">'+moter.length+'</div><div class="l">møter</div></div>'+
 '<div><div class="n">'+medBegge+'</div><div class="l">med kortversjon</div></div>'+
 '<div><div class="n">'+(medBegge+medKort)+'</div><div class="l">kortklipp</div></div>'+
 '<div><div class="n">'+(medBegge+medHel)+'</div><div class="l">hele opptak</div></div>';
@@ -397,7 +417,7 @@ grid.appendChild(frag);
 oppdater();
 })
 .catch(function(e){
-grid.innerHTML='<p style="color:var(--dempet);padding:40px">Kunne ikke laste videoer. Prov a laste siden pa nytt.</p>';
+grid.innerHTML='<p style="color:var(--dempet);padding:40px">Kunne ikke laste videoer. Prøv å laste siden på nytt.</p>';
 });
 
 })();
